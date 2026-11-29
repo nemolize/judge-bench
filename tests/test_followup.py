@@ -51,6 +51,8 @@ class ChartCellTests(unittest.TestCase):
         self.assertEqual(followup_charts.cell(summary, "j", "langid", "a", "pos"), 0.75)
         self.assertIsNone(followup_charts.cell(summary, "j", "langid", "b", "pos"))
         self.assertIsNone(followup_charts.cell(summary, "missing", "langid", "a", "pos"))
+        self.assertIsNone(followup_charts.cell(summary, "j", "calendar", "a", "pos"))
+        self.assertIsNone(followup_charts.cell({"tasks": {"langid": {"judges": {"j": {}}}}}, "j", "langid", "a", "pos"))
 
 
 class PersonalDataTests(unittest.TestCase):
