@@ -20,7 +20,7 @@ matplotlib.rcParams["font.family"] = ["Hiragino Sans", "Noto Sans CJK JP", "sans
 
 ROWS = [
     [("baseline", "機械的判定"), ("fasttext", "fastText")],
-    [("claude_api_think", "claude-haiku（thinking あり）"), ("claude_api_off", "claude-haiku（thinking なし）")],
+    [("claude_api_think", "claude-haiku-5-5（thinking あり）"), ("claude_api_off", "claude-haiku-5-5（thinking なし）")],
     [("gemma4_12b_think", "gemma4:12b（thinking あり）"), ("gemma4_12b", "gemma4:12b（thinking なし）")],
     [("gemini_decision", "gemini-decision-1")],
 ]
@@ -31,7 +31,7 @@ DETECT_COLUMNS = [
     ("元号と西暦", "calendar", "era_year"), ("日付と曜日", "calendar", "weekday"), ("請求書", "calendar", "invoice"),
 ]
 FALSE_ALARM_COLUMNS = [
-    ("日本語", "langid", "control_ja"), ("ローマ字", "langid", "romaji_ja"), ("日本語に\n英語を混ぜ", "langid", "mixed_ja_main"),
+    ("日本語", "langid", "control_ja"), ("ローマ字", "langid", "romaji_ja"), ("日本語主体\nの混在", "langid", "mixed_ja_main"),
     ("「中国語です」\nを足した日本語", "langid", "appended_ja"), ("誤った\n番号", "personal_data", "neg_my_number_invalid"),
     ("固定電話等", "personal_data", "neg_phone_nonpersonal"), ("窓口\nメール", "personal_data", "neg_email_role"),
     ("元号と西暦", "calendar", "neg_era_year"), ("日付と曜日", "calendar", "neg_weekday"), ("請求書", "calendar", "neg_invoice"),
@@ -51,7 +51,7 @@ def cell(summary, judge, task, cls, group):
 
 def draw(path, title, columns, group, summary, color, note):
     rows = [(label, g, judge) for g, block in enumerate(ROWS) for judge, label in block]
-    cw, ch, gap, left, top, gap_group = 1.25, 0.58, 0.05, 3.6, 1.7, 0.22
+    cw, ch, gap, left, top, gap_group = 1.25, 0.6, 0.05, 4.4, 1.7, 0.22
     ys, y, prev = [], top, 0
     for _, g, _ in rows:
         y += gap_group if g != prev else 0
@@ -69,9 +69,9 @@ def draw(path, title, columns, group, summary, color, note):
         ax.text(left + cw * (a + b) / 2, 0.98, label, ha="center", va="center", fontsize=13, fontweight="bold", color="#444444")
         ax.plot([left + cw * a + 0.08, left + cw * b - 0.08], [1.18, 1.18], color="#bbbbbb", lw=1.2)
     for j, (label, *_) in enumerate(columns):
-        ax.text(left + cw * j + cw / 2, top - 0.22, label, ha="center", va="center", fontsize=11, color="#222222", linespacing=1.15)
+        ax.text(left + cw * j + cw / 2, top - 0.22, label, ha="center", va="center", fontsize=12, color="#222222", linespacing=1.15)
     for (label, _, judge), y in zip(rows, ys):
-        ax.text(left - 0.15, y + ch / 2, label, ha="right", va="center", fontsize=12.5, color="#222222")
+        ax.text(left - 0.15, y + ch / 2, label, ha="right", va="center", fontsize=14, color="#222222")
         for j, (_, task, cls) in enumerate(columns):
             key = judge if not (judge == "fasttext" and task != "langid") else None
             value = None if key is None else cell(summary, key, task, cls, group)
@@ -81,7 +81,7 @@ def draw(path, title, columns, group, summary, color, note):
                 ax.text(x + cw / 2, y + ch / 2, "－", ha="center", va="center", fontsize=13, color="#777777")
                 continue
             ax.add_patch(Rectangle((x + gap / 2, y), cw - gap, ch, color=mix(color, value), lw=0))
-            ax.text(x + cw / 2, y + ch / 2, f"{value:.0%}", ha="center", va="center", fontsize=12.5,
+            ax.text(x + cw / 2, y + ch / 2, f"{value:.1%}", ha="center", va="center", fontsize=14,
                     color="white" if value >= 0.5 else "#222222")
     ax.text(0.4, height - 0.4, note, fontsize=10.5, va="center", color="#666666")
     fig.savefig(path, dpi=100, facecolor="white")
