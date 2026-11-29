@@ -1,7 +1,8 @@
 import datetime
+import importlib.util
 import unittest
 
-from judgebench import baselines, calendar_task, datasets, followup_charts, followup_report, langid, personal_data
+from judgebench import baselines, calendar_task, datasets, followup_report, langid, personal_data
 
 
 class LangidTests(unittest.TestCase):
@@ -45,8 +46,11 @@ class FlipDirectionTests(unittest.TestCase):
         self.assertEqual(followup_report.flips(items, res, "appended_ja"), {"n": 4, "to_yes": 2, "to_no": 1})
 
 
+@unittest.skipUnless(importlib.util.find_spec("matplotlib"), "the charts need matplotlib")
 class ChartCellTests(unittest.TestCase):
     def test_cell_is_a_rate_or_none_when_the_judge_did_not_run_the_class(self):
+        from judgebench import followup_charts
+
         summary = {"tasks": {"langid": {"judges": {"j": {"pos": {"a": {"k": 3, "n": 4}}, "neg": {}}}}}}
         self.assertEqual(followup_charts.cell(summary, "j", "langid", "a", "pos"), 0.75)
         self.assertIsNone(followup_charts.cell(summary, "j", "langid", "b", "pos"))
