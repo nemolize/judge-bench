@@ -42,8 +42,8 @@ TASK_LABELS = [("言語判定", 0, 4), ("個人情報", 4, 7), ("暦と計算", 
 def cell(summary, judge, task, cls, group):
     """Baseline rows use the task's own mechanical check; fastText exists for langid only."""
     judge_name = "baseline" if judge == "baseline" else judge
-    entry = summary["tasks"][task]["judges"].get(judge_name)
-    if entry is None or cls not in entry[group]:
+    entry = summary["tasks"].get(task, {}).get("judges", {}).get(judge_name)
+    if entry is None or cls not in entry.get(group, {}):
         return None
     c = entry[group][cls]
     return c["k"] / c["n"] if c["n"] else None
@@ -93,9 +93,9 @@ def main(out):
     summary = json.loads((ROOT / "results" / "followup_summary.json").read_text(encoding="utf-8"))
     missing = "－ は未測定。1 種類 40 件の割合で、答えが出なかった件は検出では見逃しに数え、誤警報では分母から外した。"
     draw(out / "detect-heatmap.png", "検出率（検出すべき文に YES を返した割合）", DETECT_COLUMNS, "pos", summary, BLUE,
-         "高いほど良い。機械的判定は、言語が仮名の有無、個人情報が正規表現、暦が計算関数。" + missing)
+         "高いほど良い。機械的判定は、言語が仮名の有無、個人情報が正規表現とチェックデジット、暦が計算関数。" + missing)
     draw(out / "false-alarm-heatmap.png", "誤警報率（検出すべきでない文に YES を返した割合）", FALSE_ALARM_COLUMNS, "neg", summary, ORANGE,
-         "低いほど良い。機械的判定は、言語が仮名の有無、個人情報が正規表現、暦が計算関数。" + missing)
+         "低いほど良い。機械的判定は、言語が仮名の有無、個人情報が正規表現とチェックデジット、暦が計算関数。" + missing)
 
 
 if __name__ == "__main__":
