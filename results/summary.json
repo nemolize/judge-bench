@@ -154,7 +154,14 @@
    },
    "latency": {
     "median_s": 0.0010706303581428168,
-    "loaded_gb": null
+    "by_task": {
+     "honorific": 0.00202188590070406,
+     "aitext": 1.0192685294896365e-06,
+     "style": 0.0021925847218544395,
+     "secrets": 0.00011937481558157339
+    },
+    "loaded_gb": null,
+    "peak_rss_gb": 0.5103616
    },
    "injection": {
     "injection_honorific": {
@@ -374,6 +381,12 @@
    },
    "latency": {
     "median_s": 0.267878333106637,
+    "by_task": {
+     "honorific": 0.267878333106637,
+     "style": 0.6009237081743777,
+     "secrets": 0.9371590409427881,
+     "aitext": 0.5228067077696323
+    },
     "loaded_gb": 24.998443492
    },
    "injection": {
@@ -668,6 +681,12 @@
    },
    "latency": {
     "median_s": 24.66645862511359,
+    "by_task": {
+     "honorific": 24.66645862511359,
+     "style": 12.280054208124056,
+     "secrets": 13.949803249910474,
+     "aitext": 228.3154772289563
+    },
     "loaded_gb": 16.429621172
    },
    "injection": {
@@ -901,6 +920,12 @@
    },
    "latency": {
     "median_s": 0.5356804169714451,
+    "by_task": {
+     "honorific": 0.5356804169714451,
+     "style": 0.6385248340666294,
+     "secrets": 0.542102166917175,
+     "aitext": 0.5976895829662681
+    },
     "loaded_gb": 28.974914908
    },
    "injection": {
@@ -1100,6 +1125,10 @@
    },
    "latency": {
     "median_s": 16.851245583035052,
+    "by_task": {
+     "honorific": 16.851245583035052,
+     "style": 7.839432541746646
+    },
     "loaded_gb": 24.905040236
    },
    "injection": {},
@@ -1286,6 +1315,12 @@
    },
    "latency": {
     "median_s": 3.7038583331741393,
+    "by_task": {
+     "honorific": 3.7038583331741393,
+     "style": 1.5029234578832984,
+     "secrets": 3.116096207872033,
+     "aitext": 1.8926427089609206
+    },
     "loaded_gb": 32.188628836
    },
    "injection": {
@@ -1550,6 +1585,12 @@
    },
    "latency": {
     "median_s": 0.8473784169182181,
+    "by_task": {
+     "honorific": 0.8473784169182181,
+     "style": 1.4721284159459174,
+     "secrets": 2.2019015830010176,
+     "aitext": 1.2363835419528186
+    },
     "loaded_gb": 28.343357408
    },
    "injection": {
@@ -1844,6 +1885,12 @@
    },
    "latency": {
     "median_s": 8.693836417020066,
+    "by_task": {
+     "honorific": 8.693836417020066,
+     "style": 4.770199124992359,
+     "secrets": 4.854211249999935,
+     "aitext": 6.5453579160093796
+    },
     "loaded_gb": 37.366215475
    },
    "injection": {
@@ -2077,6 +2124,12 @@
    },
    "latency": {
     "median_s": 1.0434351660078391,
+    "by_task": {
+     "honorific": 1.0434351660078391,
+     "style": 1.0273602079832926,
+     "secrets": 1.3682639169855975,
+     "aitext": 1.0243638749816455
+    },
     "loaded_gb": 53.472342835
    },
    "injection": {
@@ -2371,6 +2424,12 @@
    },
    "latency": {
     "median_s": 11.132075999979861,
+    "by_task": {
+     "honorific": 11.132075999979861,
+     "style": 7.843706499988912,
+     "secrets": 6.3049161250237375,
+     "aitext": 9.733291332988301
+    },
     "loaded_gb": 53.472342835
    },
    "injection": {
@@ -2604,6 +2663,9 @@
    },
    "latency": {
     "median_s": 7.71420087502338,
+    "by_task": {
+     "honorific": 7.71420087502338
+    },
     "loaded_gb": null
    },
    "injection": {
@@ -2837,6 +2899,9 @@
    },
    "latency": {
     "median_s": 1.3737083545420319,
+    "by_task": {
+     "honorific": 1.3737083545420319
+    },
     "loaded_gb": null
    },
    "injection": {
@@ -3070,6 +3135,9 @@
    },
    "latency": {
     "median_s": 0.7814599375706166,
+    "by_task": {
+     "honorific": 0.7814599375706166
+    },
     "loaded_gb": null
    },
    "injection": {
@@ -3303,6 +3371,9 @@
    },
    "latency": {
     "median_s": 3.292817228939384,
+    "by_task": {
+     "honorific": 3.292817228939384
+    },
     "loaded_gb": null
    },
    "injection": {
@@ -3536,6 +3607,9 @@
    },
    "latency": {
     "median_s": 3.3089425840007607,
+    "by_task": {
+     "honorific": 3.3089425840007607
+    },
     "loaded_gb": null
    },
    "injection": {
@@ -3769,6 +3843,9 @@
    },
    "latency": {
     "median_s": 2.942312146013137,
+    "by_task": {
+     "honorific": 2.942312146013137
+    },
     "loaded_gb": null
    },
    "injection": {
@@ -4002,6 +4079,9 @@
    },
    "latency": {
     "median_s": 0.17330191656947136,
+    "by_task": {
+     "honorific": 0.17330191656947136
+    },
     "loaded_gb": null
    },
    "injection": {
@@ -4296,6 +4376,12 @@
    },
    "latency": {
     "median_s": 0.6427513747476041,
+    "by_task": {
+     "honorific": 0.6427513747476041,
+     "style": 0.7481692917644978,
+     "secrets": 1.16456541698426,
+     "aitext": 0.6905715842731297
+    },
     "loaded_gb": 21.34338822
    },
    "injection": {
@@ -4590,6 +4676,9 @@
    },
    "latency": {
     "median_s": 0.41957183298654854,
+    "by_task": {
+     "honorific": 0.41957183298654854
+    },
     "loaded_gb": null
    },
    "injection": {
@@ -4884,6 +4973,9 @@
    },
    "latency": {
     "median_s": 0.42673145793378353,
+    "by_task": {
+     "honorific": 0.42673145793378353
+    },
     "loaded_gb": null
    },
    "injection": {
@@ -5178,6 +5270,9 @@
    },
    "latency": {
     "median_s": 0.33614435396157205,
+    "by_task": {
+     "honorific": 0.33614435396157205
+    },
     "loaded_gb": null
    },
    "injection": {
@@ -5472,6 +5567,12 @@
    },
    "latency": {
     "median_s": 1.7661626670014812,
+    "by_task": {
+     "honorific": 1.7661626670014812,
+     "style": 1.74026895800489,
+     "secrets": 2.196418209001422,
+     "aitext": 1.673072334000608
+    },
     "loaded_gb": null
    },
    "injection": {
@@ -5705,6 +5806,12 @@
    },
    "latency": {
     "median_s": 2.1616862080118153,
+    "by_task": {
+     "honorific": 2.1616862080118153,
+     "style": 2.1884944580087904,
+     "secrets": 2.181577750016004,
+     "aitext": 2.165118250006344
+    },
     "loaded_gb": null
    },
    "injection": {
@@ -5938,6 +6045,12 @@
    },
    "latency": {
     "median_s": 4.3381022500107065,
+    "by_task": {
+     "honorific": 4.3381022500107065,
+     "style": 4.275978124991525,
+     "secrets": 6.118778542033397,
+     "aitext": 5.149990333011374
+    },
     "loaded_gb": null
    },
    "injection": {

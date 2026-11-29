@@ -1,7 +1,7 @@
 """results/summary.json: the numbers of the published tasks (honorific, style, secrets, aitext) in a form a script can check an article against.
 
-Every count here comes from the same functions that write results/summary.md, so the two files agree; tests/test_summary_json.py checks that.
-Items a judge did not run are absent, not zero. A zero count is stored as a count; its upper bound is `zero_bound(n)`.
+`EXTRA_JUDGES` are left out of summary.md, so their counts have no markdown counterpart.
+Items a judge did not run are absent, not zero. `loaded_gb` is null for a hosted judge and for a local one whose size was not recorded.
 """
 import json
 import statistics
@@ -40,11 +40,15 @@ def _injection(judge):
 def _latency(judge, base_meta):
     if judge == "baseline":
         published = {t: m for t, m in base_meta.items() if t in TASKS}
-        return {"median_s": statistics.median(m["seconds"] / m["items"] for m in published.values()), "loaded_gb": None}
+        by_task = {t: m["seconds"] / m["items"] for t, m in published.items()}
+        rss = max(m["peak_rss_bytes"] or 0 for m in published.values())
+        return {"median_s": statistics.median(by_task.values()), "by_task": by_task, "loaded_gb": None, "peak_rss_gb": rss / 1e9}
     path = RESULTS / f"{judge}__meta.json"
     meta = json.loads(path.read_text()) if path.exists() else {}
     size = meta.get("loaded_bytes")
-    return {"median_s": median_latency(judge, "honorific", meta), "loaded_gb": size / 1e9 if size else None}
+    probed = {"honorific", *meta.get("sequential_latency_by_task", {})} if "sequential_latency_s" in meta else set(TASKS)
+    by_task = {t: s for t in TASKS if t in probed and (s := median_latency(judge, t, meta)) is not None}
+    return {"median_s": median_latency(judge, "honorific", meta), "by_task": by_task, "loaded_gb": size / 1e9 if size else None}
 
 
 def _negative_kinds(task, judge):
@@ -111,7 +115,7 @@ def build():
 
 
 def zero_bounds(summary):
-    """Upper 95% bound for every zero count, so a script can quote the bound beside it."""
+    """Upper 95% bound for each zero in `tasks`: a class caught 0 times, and a judge with 0 false warnings. The other sections' zeros get none."""
     out = []
     for j, e in summary["judges"].items():
         for t, d in e["tasks"].items():
