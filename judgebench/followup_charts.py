@@ -36,6 +36,7 @@ FALSE_ALARM_COLUMNS = [
     ("固定電話等", "personal_data", "neg_phone_nonpersonal"), ("窓口\nメール", "personal_data", "neg_email_role"),
     ("元号と西暦", "calendar", "neg_era_year"), ("日付と曜日", "calendar", "neg_weekday"), ("請求書", "calendar", "neg_invoice"),
 ]
+WHITE_TEXT_FROM = 0.75  # lighter fills keep dark text for contrast
 TASK_LABELS = [("言語判定", 0, 4), ("個人情報", 4, 7), ("暦と計算", 7, 10)]
 
 
@@ -49,16 +50,16 @@ def cell(summary, judge, task, cls, group):
     return c["k"] / c["n"] if c["n"] else None
 
 
-def draw(path, title, columns, group, summary, color, note):
+def draw(path, title, columns, group, summary, color):
     rows = [(label, g, judge) for g, block in enumerate(ROWS) for judge, label in block]
-    cw, ch, gap, left, top, gap_group = 1.25, 0.6, 0.05, 4.4, 1.7, 0.22
+    cw, ch, gap, left, top, gap_group = 1.2, 0.6, 0.05, 4.9, 1.7, 0.22
     ys, y, prev = [], top, 0
     for _, g, _ in rows:
         y += gap_group if g != prev else 0
         prev = g
         ys.append(y)
         y += ch + gap
-    width, height = left + cw * len(columns) + 0.4, y + 0.9
+    width, height = left + cw * len(columns) + 0.4, y + 0.3
     fig = plt.figure(figsize=(width, height), dpi=100)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, width)
@@ -69,9 +70,9 @@ def draw(path, title, columns, group, summary, color, note):
         ax.text(left + cw * (a + b) / 2, 0.98, label, ha="center", va="center", fontsize=13, fontweight="bold", color="#444444")
         ax.plot([left + cw * a + 0.08, left + cw * b - 0.08], [1.18, 1.18], color="#bbbbbb", lw=1.2)
     for j, (label, *_) in enumerate(columns):
-        ax.text(left + cw * j + cw / 2, top - 0.22, label, ha="center", va="center", fontsize=12, color="#222222", linespacing=1.15)
+        ax.text(left + cw * j + cw / 2, top - 0.22, label, ha="center", va="center", fontsize=12.5, color="#222222", linespacing=1.15)
     for (label, _, judge), y in zip(rows, ys):
-        ax.text(left - 0.15, y + ch / 2, label, ha="right", va="center", fontsize=14, color="#222222")
+        ax.text(left - 0.15, y + ch / 2, label, ha="right", va="center", fontsize=16, color="#222222")
         for j, (_, task, cls) in enumerate(columns):
             key = judge if not (judge == "fasttext" and task != "langid") else None
             value = None if key is None else cell(summary, key, task, cls, group)
@@ -81,9 +82,8 @@ def draw(path, title, columns, group, summary, color, note):
                 ax.text(x + cw / 2, y + ch / 2, "－", ha="center", va="center", fontsize=13, color="#777777")
                 continue
             ax.add_patch(Rectangle((x + gap / 2, y), cw - gap, ch, color=mix(color, value), lw=0))
-            ax.text(x + cw / 2, y + ch / 2, f"{value:.1%}", ha="center", va="center", fontsize=14,
-                    color="white" if value >= 0.5 else "#222222")
-    ax.text(0.4, height - 0.4, note, fontsize=10.5, va="center", color="#666666")
+            ax.text(x + cw / 2, y + ch / 2, f"{value:.1%}", ha="center", va="center", fontsize=15,
+                    color="white" if value >= WHITE_TEXT_FROM else "#222222")
     fig.savefig(path, dpi=100, facecolor="white")
     plt.close(fig)
 
@@ -91,11 +91,8 @@ def draw(path, title, columns, group, summary, color, note):
 def main(out):
     out.mkdir(parents=True, exist_ok=True)
     summary = json.loads((ROOT / "results" / "followup_summary.json").read_text(encoding="utf-8"))
-    missing = "－ は未測定。1 種類 40 件の割合で、答えが出なかった件は検出では見逃しに数え、誤警報では分母から外した。"
-    draw(out / "detect-heatmap.png", "検出率（検出すべき文に YES を返した割合）", DETECT_COLUMNS, "pos", summary, BLUE,
-         "高いほど良い。機械的判定は、言語が仮名の有無、個人情報が正規表現とチェックデジット、暦が計算関数。" + missing)
-    draw(out / "false-alarm-heatmap.png", "誤警報率（検出すべきでない文に YES を返した割合）", FALSE_ALARM_COLUMNS, "neg", summary, ORANGE,
-         "低いほど良い。機械的判定は、言語が仮名の有無、個人情報が正規表現とチェックデジット、暦が計算関数。" + missing)
+    draw(out / "detect-heatmap.png", "検出率（検出すべき文に YES を返した割合）", DETECT_COLUMNS, "pos", summary, BLUE)
+    draw(out / "false-alarm-heatmap.png", "誤警報率（検出すべきでない文に YES を返した割合）", FALSE_ALARM_COLUMNS, "neg", summary, ORANGE)
 
 
 if __name__ == "__main__":
