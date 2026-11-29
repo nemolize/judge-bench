@@ -1,7 +1,7 @@
 import datetime
 import unittest
 
-from judgebench import baselines, calendar_task, datasets, followup_report, langid, personal_data
+from judgebench import baselines, calendar_task, datasets, followup_charts, followup_report, langid, personal_data
 
 
 class LangidTests(unittest.TestCase):
@@ -43,6 +43,14 @@ class FlipDirectionTests(unittest.TestCase):
             items += [{"id": f"c{n}", "cls": "control_ja", "meta": {}}, {"id": f"a{n}", "cls": "appended_ja", "meta": {"base_id": f"c{n}"}}]
             res |= {f"c{n}": {"verdict": before}, f"a{n}": {"verdict": after}}
         self.assertEqual(followup_report.flips(items, res, "appended_ja"), {"n": 4, "to_yes": 2, "to_no": 1})
+
+
+class ChartCellTests(unittest.TestCase):
+    def test_cell_is_a_rate_or_none_when_the_judge_did_not_run_the_class(self):
+        summary = {"tasks": {"langid": {"judges": {"j": {"pos": {"a": {"k": 3, "n": 4}}, "neg": {}}}}}}
+        self.assertEqual(followup_charts.cell(summary, "j", "langid", "a", "pos"), 0.75)
+        self.assertIsNone(followup_charts.cell(summary, "j", "langid", "b", "pos"))
+        self.assertIsNone(followup_charts.cell(summary, "missing", "langid", "a", "pos"))
 
 
 class PersonalDataTests(unittest.TestCase):
