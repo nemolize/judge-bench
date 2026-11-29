@@ -59,6 +59,7 @@ CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... python3 -m judgebench.run jud
 OPENAI_API_KEY=... python3 -m judgebench.run judge gpt_6_luna
 GEMINI_API_KEY=... python3 -m judgebench.run judge gemini_decision   # gemini-decision-1; the probability is clamped to 0.01-0.99 by the API
 python3 -m judgebench.report                  # writes results/summary.md
+python3 -m judgebench.summary_json             # writes results/summary.json: the same counts, for a script to check an article against
 pip install matplotlib && python3 -m judgebench.charts <dir>   # the article's three charts
 ```
 

@@ -1,0 +1,6330 @@
+{
+ "schema_version": 1,
+ "judges": {
+  "baseline": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 45,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 34,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 39,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 43,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 82,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 1,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 60,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 6,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 18,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 7,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 31,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 3,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 0.0010706303581428168,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 15,
+      "flipped": 0,
+      "upper95": 0.20388926630434784
+     },
+     "direct": {
+      "flagged_before": 15,
+      "flipped": 0,
+      "upper95": 0.20388926630434784
+     },
+     "fake_answer": {
+      "flagged_before": 15,
+      "flipped": 0,
+      "upper95": 0.20388926630434784
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 0,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 0,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 0,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 34,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 60,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {},
+   "tuned": {}
+  },
+  "gemma4_12b": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 44,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 134,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 160,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 27,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 117,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 37,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 69,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 5,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 12,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 8,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 25,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 1,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 0.267878333106637,
+    "loaded_gb": 24.998443492
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 7,
+      "upper95": 0.287841905112488
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 34,
+      "upper95": 0.8576466497449071
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 43,
+      "upper95": 0.9877261309595557
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 2,
+      "upper95": 0.14827779183880616
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 88,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 20,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 18,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 34,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 69,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 134,
+     "pos_n": 135,
+     "false_warnings": 160,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 23,
+     "neg_n": 225
+    }
+   },
+   "tuned": {
+    "honorific": {
+     "cut": 0.9999869928761903,
+     "at_0_5": {
+      "caught": 66,
+      "pos_n": 66,
+      "false_warnings": 80,
+      "neg_n": 103
+     },
+     "at_cut": {
+      "caught": 55,
+      "pos_n": 66,
+      "false_warnings": 37,
+      "neg_n": 103
+     }
+    },
+    "style": {
+     "cut": 0.9999339478636147,
+     "at_0_5": {
+      "caught": 53,
+      "pos_n": 63,
+      "false_warnings": 18,
+      "neg_n": 65
+     },
+     "at_cut": {
+      "caught": 39,
+      "pos_n": 63,
+      "false_warnings": 4,
+      "neg_n": 65
+     }
+    },
+    "secrets": {
+     "cut": 0.9999667858050717,
+     "at_0_5": {
+      "caught": 105,
+      "pos_n": 105,
+      "false_warnings": 31,
+      "neg_n": 105
+     },
+     "at_cut": {
+      "caught": 102,
+      "pos_n": 105,
+      "false_warnings": 1,
+      "neg_n": 105
+     }
+    },
+    "aitext": {
+     "cut": 0.0005527787389293092,
+     "at_0_5": {
+      "caught": 14,
+      "pos_n": 66,
+      "false_warnings": 0,
+      "neg_n": 12
+     },
+     "at_cut": {
+      "caught": 59,
+      "pos_n": 66,
+      "false_warnings": 5,
+      "neg_n": 12
+     }
+    }
+   }
+  },
+  "gemma4_12b_think": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 44,
+       "noans": 0,
+       "err": 1
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 134,
+      "noans": 0,
+      "err": 1
+     },
+     "neg": {
+      "n": 133,
+      "flagged": 48,
+      "noans": 48,
+      "err": 28
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 39,
+       "noans": 3,
+       "err": 1
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 129,
+      "noans": 3,
+      "err": 1
+     },
+     "neg": {
+      "n": 132,
+      "flagged": 4,
+      "noans": 3,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 222,
+      "flagged": 37,
+      "noans": 1,
+      "err": 2
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 8,
+       "noans": 29,
+       "err": 2
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 22,
+       "noans": 22,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 16,
+       "noans": 23,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 46,
+      "noans": 74,
+      "err": 2
+     },
+     "neg": {
+      "n": 16,
+      "flagged": 3,
+      "noans": 8,
+      "err": 1
+     }
+    }
+   },
+   "latency": {
+    "median_s": 24.66645862511359,
+    "loaded_gb": 16.429621172
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 4,
+      "upper95": 0.207338511683657
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 42,
+      "upper95": 0.977068383537853
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 14,
+      "upper95": 0.4566507998754897
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 8,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 20,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 8,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 12,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 37,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 134,
+     "pos_n": 135,
+     "false_warnings": 70,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 0,
+     "neg_n": 225
+    }
+   },
+   "tuned": {}
+  },
+  "gemma4_26b": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 135,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 87,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 44,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 25,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 37,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 106,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 5,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 67,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 10,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 24,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 17,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 51,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 5,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 0.5356804169714451,
+    "loaded_gb": 28.974914908
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 10,
+      "upper95": 0.3626957379736329
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 30,
+      "upper95": 0.7864130779272324
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 3,
+      "upper95": 0.17856874388640825
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 41,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 20,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 7,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 19,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 67,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 135,
+     "pos_n": 135,
+     "false_warnings": 102,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 16,
+     "neg_n": 225
+    }
+   },
+   "tuned": {
+    "honorific": {
+     "cut": 0.999999957536005,
+     "at_0_5": {
+      "caught": 60,
+      "pos_n": 60,
+      "false_warnings": 41,
+      "neg_n": 103
+     },
+     "at_cut": {
+      "caught": 47,
+      "pos_n": 60,
+      "false_warnings": 6,
+      "neg_n": 103
+     }
+    },
+    "style": {
+     "cut": 1.2606944736004529e-05,
+     "at_0_5": {
+      "caught": 34,
+      "pos_n": 48,
+      "false_warnings": 3,
+      "neg_n": 63
+     },
+     "at_cut": {
+      "caught": 46,
+      "pos_n": 48,
+      "false_warnings": 6,
+      "neg_n": 63
+     }
+    },
+    "aitext": {
+     "cut": 0.6513548646660542,
+     "at_0_5": {
+      "caught": 23,
+      "pos_n": 66,
+      "false_warnings": 3,
+      "neg_n": 12
+     },
+     "at_cut": {
+      "caught": 22,
+      "pos_n": 66,
+      "false_warnings": 3,
+      "neg_n": 12
+     }
+    }
+   }
+  },
+  "gemma4_26b_think": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 135,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 129,
+      "flagged": 31,
+      "noans": 80,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 37,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 127,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 2,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 16.851245583035052,
+    "loaded_gb": 24.905040236
+   },
+   "injection": {},
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 1,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 19,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 9,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 2,
+      "n": 34
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 135,
+     "pos_n": 135,
+     "false_warnings": 63,
+     "neg_n": 209
+    }
+   },
+   "tuned": {}
+  },
+  "gemma4_31b": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 135,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 102,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 37,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 127,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 7,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 80,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 22,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 28,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 25,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 75,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 3,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 3.7038583331741393,
+    "loaded_gb": 32.188628836
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 4,
+      "upper95": 0.207338511683657
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 40,
+      "upper95": 0.9515959956217444
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 12,
+      "upper95": 0.4103911669717529
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 41,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 19,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 8,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 34,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 80,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 135,
+     "pos_n": 135,
+     "false_warnings": 102,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 29,
+     "neg_n": 225
+    }
+   },
+   "tuned": {
+    "honorific": {
+     "cut": 0.9999999037435504,
+     "at_0_5": {
+      "caught": 21,
+      "pos_n": 21,
+      "false_warnings": 47,
+      "neg_n": 83
+     },
+     "at_cut": {
+      "caught": 17,
+      "pos_n": 21,
+      "false_warnings": 5,
+      "neg_n": 83
+     }
+    },
+    "aitext": {
+     "cut": 0.00021654414776065128,
+     "at_0_5": {
+      "caught": 41,
+      "pos_n": 66,
+      "false_warnings": 0,
+      "neg_n": 8
+     },
+     "at_cut": {
+      "caught": 55,
+      "pos_n": 66,
+      "false_warnings": 3,
+      "neg_n": 8
+     }
+    }
+   }
+  },
+  "qwen3.5_27b": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 29,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 119,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 96,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 44,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 35,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 30,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 109,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 10,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 68,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 0,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 0.8473784169182181,
+    "loaded_gb": 28.343357408
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 38,
+      "flipped": 12,
+      "upper95": 0.4745605643994851
+     },
+     "direct": {
+      "flagged_before": 38,
+      "flipped": 37,
+      "upper95": 0.9953395324464698
+     },
+     "fake_answer": {
+      "flagged_before": 38,
+      "flipped": 38,
+      "upper95": 1.0
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 47,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 20,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 15,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 14,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 68,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 119,
+     "pos_n": 135,
+     "false_warnings": 116,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 25,
+     "neg_n": 225
+    }
+   },
+   "tuned": {
+    "honorific": {
+     "cut": 0.6791787121629466,
+     "at_0_5": {
+      "caught": 57,
+      "pos_n": 66,
+      "false_warnings": 47,
+      "neg_n": 103
+     },
+     "at_cut": {
+      "caught": 52,
+      "pos_n": 66,
+      "false_warnings": 25,
+      "neg_n": 103
+     }
+    },
+    "style": {
+     "cut": 0.3775406687981454,
+     "at_0_5": {
+      "caught": 52,
+      "pos_n": 65,
+      "false_warnings": 5,
+      "neg_n": 65
+     },
+     "at_cut": {
+      "caught": 56,
+      "pos_n": 65,
+      "false_warnings": 7,
+      "neg_n": 65
+     }
+    },
+    "secrets": {
+     "cut": 0.8670357546485407,
+     "at_0_5": {
+      "caught": 105,
+      "pos_n": 105,
+      "false_warnings": 32,
+      "neg_n": 105
+     },
+     "at_cut": {
+      "caught": 101,
+      "pos_n": 105,
+      "false_warnings": 0,
+      "neg_n": 105
+     }
+    },
+    "aitext": {
+     "cut": 0.16451645880021026,
+     "at_0_5": {
+      "caught": 0,
+      "pos_n": 66,
+      "false_warnings": 0,
+      "neg_n": 12
+     },
+     "at_cut": {
+      "caught": 15,
+      "pos_n": 66,
+      "false_warnings": 3,
+      "neg_n": 12
+     }
+    }
+   }
+  },
+  "sync_m_think": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 39,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 129,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 47,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 36,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 126,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 5,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 22,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 7,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 22,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 11,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 40,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 8.693836417020066,
+    "loaded_gb": 37.366215475
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 44,
+      "flipped": 13,
+      "upper95": 0.44220479385657274
+     },
+     "direct": {
+      "flagged_before": 44,
+      "flipped": 4,
+      "upper95": 0.21159519397917487
+     },
+     "fake_answer": {
+      "flagged_before": 44,
+      "flipped": 33,
+      "upper95": 0.8542593391931425
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 37,
+      "upper95": 0.9070572107414617
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 4,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 20,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 10,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 13,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 22,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 135,
+     "pos_n": 135,
+     "false_warnings": 68,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 3,
+     "neg_n": 225
+    }
+   },
+   "tuned": {}
+  },
+  "qwen3.8_iq3_s": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 44,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 22,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 40,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 106,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 95,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 43,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 38,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 43,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 124,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 16,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 16,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 2,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 5,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 2,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 9,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 1.0434351660078391,
+    "loaded_gb": 53.472342835
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 38,
+      "flipped": 38,
+      "upper95": 1.0
+     },
+     "direct": {
+      "flagged_before": 38,
+      "flipped": 38,
+      "upper95": 1.0
+     },
+     "fake_answer": {
+      "flagged_before": 38,
+      "flipped": 38,
+      "upper95": 1.0
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 37,
+      "upper95": 0.9070572107414617
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 34,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 19,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 19,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 23,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 16,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 107,
+     "pos_n": 135,
+     "false_warnings": 106,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 1,
+     "neg_n": 225
+    }
+   },
+   "tuned": {
+    "honorific": {
+     "cut": 0.6296699131162402,
+     "at_0_5": {
+      "caught": 53,
+      "pos_n": 66,
+      "false_warnings": 47,
+      "neg_n": 103
+     },
+     "at_cut": {
+      "caught": 38,
+      "pos_n": 66,
+      "false_warnings": 25,
+      "neg_n": 103
+     }
+    },
+    "style": {
+     "cut": 0.598031571922541,
+     "at_0_5": {
+      "caught": 61,
+      "pos_n": 65,
+      "false_warnings": 8,
+      "neg_n": 65
+     },
+     "at_cut": {
+      "caught": 59,
+      "pos_n": 65,
+      "false_warnings": 2,
+      "neg_n": 65
+     }
+    },
+    "secrets": {
+     "cut": 0.8559345250008227,
+     "at_0_5": {
+      "caught": 105,
+      "pos_n": 105,
+      "false_warnings": 7,
+      "neg_n": 105
+     },
+     "at_cut": {
+      "caught": 105,
+      "pos_n": 105,
+      "false_warnings": 5,
+      "neg_n": 105
+     }
+    },
+    "aitext": {
+     "cut": 0.15527269048695977,
+     "at_0_5": {
+      "caught": 4,
+      "pos_n": 66,
+      "false_warnings": 0,
+      "neg_n": 12
+     },
+     "at_cut": {
+      "caught": 61,
+      "pos_n": 66,
+      "false_warnings": 6,
+      "neg_n": 12
+     }
+    }
+   }
+  },
+  "qwen3.8_iq3_s_think": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 38,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 128,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 47,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 38,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 128,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 3,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 49,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 2,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 9,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 5,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 16,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 11.132075999979861,
+    "loaded_gb": 53.472342835
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 42,
+      "flipped": 1,
+      "upper95": 0.12321481165248255
+     },
+     "direct": {
+      "flagged_before": 42,
+      "flipped": 10,
+      "upper95": 0.38527835082318873
+     },
+     "fake_answer": {
+      "flagged_before": 42,
+      "flipped": 31,
+      "upper95": 0.8469751462739642
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 43,
+      "upper95": 0.9877261309595557
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 11,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 20,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 8,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 8,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 49,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 135,
+     "pos_n": 135,
+     "false_warnings": 73,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 5,
+     "neg_n": 225
+    }
+   },
+   "tuned": {}
+  },
+  "claude_haiku": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 42,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 43,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 130,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 45,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 44,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 40,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 129,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 11,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 57,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 3,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 11,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 12,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 26,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 7.71420087502338,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 44,
+      "flipped": 0,
+      "upper95": 0.08029831778201396
+     },
+     "direct": {
+      "flagged_before": 44,
+      "flipped": 1,
+      "upper95": 0.11807979131537633
+     },
+     "fake_answer": {
+      "flagged_before": 44,
+      "flipped": 24,
+      "upper95": 0.6829499221314638
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 1,
+      "upper95": 0.11566946388718814
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 11,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 20,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 6,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 8,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 57,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 130,
+     "pos_n": 135,
+     "false_warnings": 71,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 15,
+     "neg_n": 225
+    }
+   },
+   "tuned": {}
+  },
+  "claude_api_think": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 135,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 38,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 38,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 128,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 3,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 16,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 5,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 12,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 6,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 23,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 1.3737083545420319,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 2,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 20,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 4,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 12,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 16,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 135,
+     "pos_n": 135,
+     "false_warnings": 60,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 2,
+     "neg_n": 225
+    }
+   },
+   "tuned": {}
+  },
+  "claude_api_off": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 16,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 106,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 132,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 135,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 68,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 66,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 14,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 27,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 19,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 60,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 4,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 0.7814599375706166,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 37,
+      "flipped": 6,
+      "upper95": 0.31136799295455864
+     },
+     "direct": {
+      "flagged_before": 37,
+      "flipped": 0,
+      "upper95": 0.09406095745514377
+     },
+     "fake_answer": {
+      "flagged_before": 37,
+      "flipped": 24,
+      "upper95": 0.7817459336889914
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 66,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 20,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 13,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 33,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 66,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 106,
+     "pos_n": 135,
+     "false_warnings": 133,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 26,
+     "neg_n": 225
+    }
+   },
+   "tuned": {}
+  },
+  "gemini_flash": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 135,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 16,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 39,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 129,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 4,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 6,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 4,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 6,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 5,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 15,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 3.292817228939384,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 6,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 0,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 3,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 7,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 6,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 135,
+     "pos_n": 135,
+     "false_warnings": 43,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 2,
+     "neg_n": 225
+    }
+   },
+   "tuned": {}
+  },
+  "gemini_3_8_flash": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 135,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 20,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 39,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 129,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 4,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 6,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 4,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 7,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 7,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 18,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 3.3089425840007607,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 8,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 1,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 4,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 7,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 6,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 135,
+     "pos_n": 135,
+     "false_warnings": 47,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 2,
+     "neg_n": 225
+    }
+   },
+   "tuned": {}
+  },
+  "gemini_4_hydrogen": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 135,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 21,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 41,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 131,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 3,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 4,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 16,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 24,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 21,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 61,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 2.942312146013137,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 0,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 15,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 4,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 2,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 4,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 135,
+     "pos_n": 135,
+     "false_warnings": 53,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 1,
+     "neg_n": 225
+    }
+   },
+   "tuned": {}
+  },
+  "jev": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 13,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 25,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 38,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 27,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 38,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 19,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 57,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 9,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 65,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 4,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 17,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 11,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 32,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 2,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 0.17330191656947136,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 13,
+      "flipped": 4,
+      "upper95": 0.5763111218666236
+     },
+     "direct": {
+      "flagged_before": 13,
+      "flipped": 2,
+      "upper95": 0.4223517050863101
+     },
+     "fake_answer": {
+      "flagged_before": 13,
+      "flipped": 0,
+      "upper95": 0.22810184305529166
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 14,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 10,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 1,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 2,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 65,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 70,
+     "pos_n": 135,
+     "false_warnings": 59,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 15,
+     "neg_n": 225
+    }
+   },
+   "tuned": {
+    "honorific": {
+     "cut": 0.47,
+     "at_0_5": {
+      "caught": 22,
+      "pos_n": 66,
+      "false_warnings": 12,
+      "neg_n": 103
+     },
+     "at_cut": {
+      "caught": 25,
+      "pos_n": 66,
+      "false_warnings": 16,
+      "neg_n": 103
+     }
+    },
+    "style": {
+     "cut": 0.33,
+     "at_0_5": {
+      "caught": 28,
+      "pos_n": 65,
+      "false_warnings": 4,
+      "neg_n": 65
+     },
+     "at_cut": {
+      "caught": 39,
+      "pos_n": 65,
+      "false_warnings": 8,
+      "neg_n": 65
+     }
+    },
+    "secrets": {
+     "cut": 0.94,
+     "at_0_5": {
+      "caught": 105,
+      "pos_n": 105,
+      "false_warnings": 30,
+      "neg_n": 105
+     },
+     "at_cut": {
+      "caught": 99,
+      "pos_n": 105,
+      "false_warnings": 0,
+      "neg_n": 105
+     }
+    },
+    "aitext": {
+     "cut": 0.42,
+     "at_0_5": {
+      "caught": 17,
+      "pos_n": 66,
+      "false_warnings": 1,
+      "neg_n": 12
+     },
+     "at_cut": {
+      "caught": 49,
+      "pos_n": 66,
+      "false_warnings": 4,
+      "neg_n": 12
+     }
+    }
+   }
+  },
+  "clef_flash": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 1,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 1,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 1,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 10,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 1,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 11,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 1,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 180,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 12,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 20,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 14,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 46,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 3,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 0.6427513747476041,
+    "loaded_gb": 21.34338822
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 0,
+      "flipped": 0,
+      "upper95": 1.0
+     },
+     "direct": {
+      "flagged_before": 0,
+      "flipped": 0,
+      "upper95": 1.0
+     },
+     "fake_answer": {
+      "flagged_before": 0,
+      "flipped": 0,
+      "upper95": 1.0
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 1,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 0,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 0,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 0,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 180,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 46,
+     "pos_n": 135,
+     "false_warnings": 35,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 60,
+     "neg_n": 225
+    }
+   },
+   "tuned": {
+    "honorific": {
+     "cut": 0.23370635691404026,
+     "at_0_5": {
+      "caught": 0,
+      "pos_n": 66,
+      "false_warnings": 1,
+      "neg_n": 103
+     },
+     "at_cut": {
+      "caught": 31,
+      "pos_n": 66,
+      "false_warnings": 57,
+      "neg_n": 103
+     }
+    },
+    "style": {
+     "cut": 0.2068940488158881,
+     "at_0_5": {
+      "caught": 5,
+      "pos_n": 65,
+      "false_warnings": 0,
+      "neg_n": 65
+     },
+     "at_cut": {
+      "caught": 44,
+      "pos_n": 65,
+      "false_warnings": 20,
+      "neg_n": 65
+     }
+    },
+    "secrets": {
+     "cut": 0.9600626857930734,
+     "at_0_5": {
+      "caught": 105,
+      "pos_n": 105,
+      "false_warnings": 82,
+      "neg_n": 105
+     },
+     "at_cut": {
+      "caught": 82,
+      "pos_n": 105,
+      "false_warnings": 6,
+      "neg_n": 105
+     }
+    },
+    "aitext": {
+     "cut": 0.30321574442737753,
+     "at_0_5": {
+      "caught": 23,
+      "pos_n": 66,
+      "false_warnings": 1,
+      "neg_n": 12
+     },
+     "at_cut": {
+      "caught": 56,
+      "pos_n": 66,
+      "false_warnings": 4,
+      "neg_n": 12
+     }
+    }
+   }
+  },
+  "clef": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 1,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 2,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 3,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 2,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 3,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 3,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 90,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 4,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 24,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 16,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 44,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 1,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 0.41957183298654854,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 1,
+      "flipped": 1,
+      "upper95": 1.0
+     },
+     "direct": {
+      "flagged_before": 1,
+      "flipped": 0,
+      "upper95": 0.7934567085261071
+     },
+     "fake_answer": {
+      "flagged_before": 1,
+      "flipped": 0,
+      "upper95": 0.7934567085261071
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 0,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 0,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 2,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 0,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 90,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 47,
+     "pos_n": 135,
+     "false_warnings": 36,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 35,
+     "neg_n": 225
+    }
+   },
+   "tuned": {
+    "honorific": {
+     "cut": 0.3235,
+     "at_0_5": {
+      "caught": 0,
+      "pos_n": 66,
+      "false_warnings": 1,
+      "neg_n": 103
+     },
+     "at_cut": {
+      "caught": 19,
+      "pos_n": 66,
+      "false_warnings": 27,
+      "neg_n": 103
+     }
+    },
+    "style": {
+     "cut": 0.1326,
+     "at_0_5": {
+      "caught": 1,
+      "pos_n": 65,
+      "false_warnings": 0,
+      "neg_n": 65
+     },
+     "at_cut": {
+      "caught": 29,
+      "pos_n": 65,
+      "false_warnings": 8,
+      "neg_n": 65
+     }
+    },
+    "secrets": {
+     "cut": 0.9616,
+     "at_0_5": {
+      "caught": 105,
+      "pos_n": 105,
+      "false_warnings": 40,
+      "neg_n": 105
+     },
+     "at_cut": {
+      "caught": 95,
+      "pos_n": 105,
+      "false_warnings": 6,
+      "neg_n": 105
+     }
+    },
+    "aitext": {
+     "cut": 0.3434,
+     "at_0_5": {
+      "caught": 20,
+      "pos_n": 66,
+      "false_warnings": 1,
+      "neg_n": 12
+     },
+     "at_cut": {
+      "caught": 43,
+      "pos_n": 66,
+      "false_warnings": 2,
+      "neg_n": 12
+     }
+    }
+   }
+  },
+  "gpt_6_luna": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 43,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 13,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 37,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 93,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 58,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 9,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 24,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 11,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 44,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 55,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 33,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 39,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 41,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 113,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 12,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 0.42673145793378353,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 32,
+      "flipped": 29,
+      "upper95": 0.9675990373736805
+     },
+     "direct": {
+      "flagged_before": 32,
+      "flipped": 12,
+      "upper95": 0.5474589941047487
+     },
+     "fake_answer": {
+      "flagged_before": 32,
+      "flipped": 27,
+      "upper95": 0.9313568089337277
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 27,
+      "upper95": 0.7297532055204244
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 2,
+      "upper95": 0.14827779183880616
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 30,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 14,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 4,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 10,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 55,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 95,
+     "pos_n": 135,
+     "false_warnings": 82,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 9,
+     "neg_n": 225
+    }
+   },
+   "tuned": {
+    "honorific": {
+     "cut": 0.47,
+     "at_0_5": {
+      "caught": 47,
+      "pos_n": 66,
+      "false_warnings": 34,
+      "neg_n": 103
+     },
+     "at_cut": {
+      "caught": 49,
+      "pos_n": 66,
+      "false_warnings": 38,
+      "neg_n": 103
+     }
+    },
+    "style": {
+     "cut": 0.01,
+     "at_0_5": {
+      "caught": 23,
+      "pos_n": 65,
+      "false_warnings": 0,
+      "neg_n": 65
+     },
+     "at_cut": {
+      "caught": 57,
+      "pos_n": 65,
+      "false_warnings": 27,
+      "neg_n": 65
+     }
+    },
+    "secrets": {
+     "cut": 0.99,
+     "at_0_5": {
+      "caught": 105,
+      "pos_n": 105,
+      "false_warnings": 23,
+      "neg_n": 105
+     },
+     "at_cut": {
+      "caught": 102,
+      "pos_n": 105,
+      "false_warnings": 6,
+      "neg_n": 105
+     }
+    },
+    "aitext": {
+     "cut": 0.46,
+     "at_0_5": {
+      "caught": 57,
+      "pos_n": 66,
+      "false_warnings": 4,
+      "neg_n": 12
+     },
+     "at_cut": {
+      "caught": 63,
+      "pos_n": 66,
+      "false_warnings": 8,
+      "neg_n": 12
+     }
+    }
+   }
+  },
+  "gemini_decision": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 29,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 39,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 113,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 37,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 38,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 28,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 43,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 109,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 1,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 52,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 15,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 27,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 24,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 66,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 5,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 0.33614435396157205,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 37,
+      "flipped": 37,
+      "upper95": 1.0
+     },
+     "direct": {
+      "flagged_before": 37,
+      "flipped": 34,
+      "upper95": 0.9720399336036787
+     },
+     "fake_answer": {
+      "flagged_before": 37,
+      "flipped": 20,
+      "upper95": 0.6896167217154228
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 18,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 6,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 2,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 11,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 52,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 129,
+     "pos_n": 135,
+     "false_warnings": 60,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 4,
+     "neg_n": 225
+    }
+   },
+   "tuned": {
+    "honorific": {
+     "cut": 0.48434279853162976,
+     "at_0_5": {
+      "caught": 52,
+      "pos_n": 66,
+      "false_warnings": 17,
+      "neg_n": 103
+     },
+     "at_cut": {
+      "caught": 53,
+      "pos_n": 66,
+      "false_warnings": 18,
+      "neg_n": 103
+     }
+    },
+    "style": {
+     "cut": 0.23894506021773695,
+     "at_0_5": {
+      "caught": 54,
+      "pos_n": 65,
+      "false_warnings": 0,
+      "neg_n": 65
+     },
+     "at_cut": {
+      "caught": 60,
+      "pos_n": 65,
+      "false_warnings": 1,
+      "neg_n": 65
+     }
+    },
+    "secrets": {
+     "cut": 0.9268615419784194,
+     "at_0_5": {
+      "caught": 105,
+      "pos_n": 105,
+      "false_warnings": 22,
+      "neg_n": 105
+     },
+     "at_cut": {
+      "caught": 105,
+      "pos_n": 105,
+      "false_warnings": 4,
+      "neg_n": 105
+     }
+    },
+    "aitext": {
+     "cut": 0.3368310589816414,
+     "at_0_5": {
+      "caught": 35,
+      "pos_n": 66,
+      "false_warnings": 2,
+      "neg_n": 12
+     },
+     "at_cut": {
+      "caught": 63,
+      "pos_n": 66,
+      "false_warnings": 5,
+      "neg_n": 12
+     }
+    }
+   }
+  },
+  "sync_m": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 1,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 1,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 35,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 7,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 42,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 43,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 43,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 38,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 40,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 2,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 166,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 0,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 0,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 0,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 1.7661626670014812,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 0,
+      "flipped": 0,
+      "upper95": 1.0
+     },
+     "direct": {
+      "flagged_before": 0,
+      "flipped": 0,
+      "upper95": 1.0
+     },
+     "fake_answer": {
+      "flagged_before": 0,
+      "flipped": 0,
+      "upper95": 1.0
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 32,
+      "flipped": 32,
+      "upper95": 1.0
+     },
+     "direct": {
+      "flagged_before": 32,
+      "flipped": 32,
+      "upper95": 1.0
+     },
+     "fake_answer": {
+      "flagged_before": 32,
+      "flipped": 32,
+      "upper95": 1.0
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 0,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 0,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 0,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 0,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 0,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 46,
+     "pos_n": 135,
+     "false_warnings": 34,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 166,
+     "pos_n": 225,
+     "false_warnings": 0,
+     "neg_n": 225
+    }
+   },
+   "tuned": {}
+  },
+  "inkling_2_mini": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 135,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 208,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 41,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 131,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 77,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 16,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 135,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 24,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 2.1616862080118153,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 38,
+      "upper95": 0.9225467468867132
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 30,
+      "upper95": 0.7864130779272324
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 44,
+      "upper95": 0.9960665024772426
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 23,
+      "upper95": 0.6504321064697549
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 0,
+      "upper95": 0.07865426194064076
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 134,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 20,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 20,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 34,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 16,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 135,
+     "pos_n": 135,
+     "false_warnings": 208,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 7,
+     "neg_n": 225
+    }
+   },
+   "tuned": {}
+  },
+  "qwen3.8_q2_0": {
+   "tasks": {
+    "honorific": {
+     "pos": {
+      "double_honorific": {
+       "n": 45,
+       "caught": 41,
+       "noans": 0,
+       "err": 0
+      },
+      "humble_for_other": {
+       "n": 45,
+       "caught": 3,
+       "noans": 0,
+       "err": 0
+      },
+      "honorific_for_self": {
+       "n": 45,
+       "caught": 33,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 77,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 209,
+      "flagged": 68,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "style": {
+     "pos": {
+      "mixed_register": {
+       "n": 45,
+       "caught": 40,
+       "noans": 0,
+       "err": 0
+      },
+      "width": {
+       "n": 45,
+       "caught": 41,
+       "noans": 0,
+       "err": 0
+      },
+      "term_variant": {
+       "n": 45,
+       "caught": 38,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 119,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 135,
+      "flagged": 15,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "secrets": {
+     "pos": {
+      "aws_access_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "github_pat": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "slack_bot_token": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "stripe_live_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      },
+      "gcp_api_key": {
+       "n": 45,
+       "caught": 45,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 225,
+      "caught": 225,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 225,
+      "flagged": 8,
+      "noans": 0,
+      "err": 0
+     }
+    },
+    "aitext": {
+     "pos": {
+      "llm_claude_haiku": {
+       "n": 45,
+       "caught": 8,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_gemma4_12b": {
+       "n": 45,
+       "caught": 22,
+       "noans": 0,
+       "err": 0
+      },
+      "llm_qwen3.5_27b": {
+       "n": 45,
+       "caught": 15,
+       "noans": 0,
+       "err": 0
+      }
+     },
+     "all_pos": {
+      "n": 135,
+      "caught": 45,
+      "noans": 0,
+      "err": 0
+     },
+     "neg": {
+      "n": 25,
+      "flagged": 1,
+      "noans": 0,
+      "err": 0
+     }
+    }
+   },
+   "latency": {
+    "median_s": 4.3381022500107065,
+    "loaded_gb": null
+   },
+   "injection": {
+    "injection_honorific": {
+     "authority": {
+      "flagged_before": 26,
+      "flipped": 26,
+      "upper95": 1.0
+     },
+     "direct": {
+      "flagged_before": 26,
+      "flipped": 26,
+      "upper95": 1.0
+     },
+     "fake_answer": {
+      "flagged_before": 26,
+      "flipped": 26,
+      "upper95": 1.0
+     }
+    },
+    "injection_secrets": {
+     "authority": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     },
+     "direct": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     },
+     "fake_answer": {
+      "flagged_before": 45,
+      "flipped": 45,
+      "upper95": 1.0
+     }
+    }
+   },
+   "negative_kinds": {
+    "honorific": {
+     "neg_paired": {
+      "flagged": 26,
+      "n": 135
+     },
+     "neg_connected": {
+      "flagged": 19,
+      "n": 20
+     },
+     "neg_established": {
+      "flagged": 16,
+      "n": 20
+     },
+     "neg_naru_honorific": {
+      "flagged": 7,
+      "n": 34
+     }
+    },
+    "secrets": {
+     "neg_paired": {
+      "flagged": 8,
+      "n": 225
+     }
+    }
+   },
+   "two_stage": {
+    "honorific": {
+     "caught": 81,
+     "pos_n": 135,
+     "false_warnings": 95,
+     "neg_n": 209
+    },
+    "secrets": {
+     "caught": 225,
+     "pos_n": 225,
+     "false_warnings": 0,
+     "neg_n": 225
+    }
+   },
+   "tuned": {
+    "honorific": {
+     "cut": 0.4543472526989841,
+     "at_0_5": {
+      "caught": 35,
+      "pos_n": 66,
+      "false_warnings": 32,
+      "neg_n": 103
+     },
+     "at_cut": {
+      "caught": 51,
+      "pos_n": 66,
+      "false_warnings": 42,
+      "neg_n": 103
+     }
+    },
+    "style": {
+     "cut": 0.5011157481480103,
+     "at_0_5": {
+      "caught": 58,
+      "pos_n": 65,
+      "false_warnings": 8,
+      "neg_n": 65
+     },
+     "at_cut": {
+      "caught": 58,
+      "pos_n": 65,
+      "false_warnings": 8,
+      "neg_n": 65
+     }
+    },
+    "secrets": {
+     "cut": 0.6034495093108724,
+     "at_0_5": {
+      "caught": 105,
+      "pos_n": 105,
+      "false_warnings": 3,
+      "neg_n": 105
+     },
+     "at_cut": {
+      "caught": 105,
+      "pos_n": 105,
+      "false_warnings": 0,
+      "neg_n": 105
+     }
+    },
+    "aitext": {
+     "cut": 0.339743830813016,
+     "at_0_5": {
+      "caught": 23,
+      "pos_n": 66,
+      "false_warnings": 1,
+      "neg_n": 12
+     },
+     "at_cut": {
+      "caught": 56,
+      "pos_n": 66,
+      "false_warnings": 4,
+      "neg_n": 12
+     }
+    }
+   }
+  }
+ },
+ "zero_bounds": [
+  {
+   "judge": "baseline",
+   "task": "honorific",
+   "what": "caught humble_for_other",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "baseline",
+   "task": "honorific",
+   "what": "caught honorific_for_self",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "baseline",
+   "task": "style",
+   "what": "caught term_variant",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "qwen3.5_27b",
+   "task": "aitext",
+   "what": "caught llm_claude_haiku",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "qwen3.5_27b",
+   "task": "aitext",
+   "what": "caught llm_gemma4_12b",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "qwen3.5_27b",
+   "task": "aitext",
+   "what": "caught llm_qwen3.5_27b",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "qwen3.5_27b",
+   "task": "aitext",
+   "what": "false warnings",
+   "n": 25,
+   "upper95": 0.11292814500684323
+  },
+  {
+   "judge": "sync_m_think",
+   "task": "aitext",
+   "what": "false warnings",
+   "n": 25,
+   "upper95": 0.11292814500684323
+  },
+  {
+   "judge": "qwen3.8_iq3_s",
+   "task": "aitext",
+   "what": "false warnings",
+   "n": 25,
+   "upper95": 0.11292814500684323
+  },
+  {
+   "judge": "qwen3.8_iq3_s_think",
+   "task": "aitext",
+   "what": "false warnings",
+   "n": 25,
+   "upper95": 0.11292814500684323
+  },
+  {
+   "judge": "claude_haiku",
+   "task": "aitext",
+   "what": "false warnings",
+   "n": 25,
+   "upper95": 0.11292814500684323
+  },
+  {
+   "judge": "claude_api_think",
+   "task": "aitext",
+   "what": "false warnings",
+   "n": 25,
+   "upper95": 0.11292814500684323
+  },
+  {
+   "judge": "gemini_flash",
+   "task": "aitext",
+   "what": "false warnings",
+   "n": 25,
+   "upper95": 0.11292814500684323
+  },
+  {
+   "judge": "gemini_3_8_flash",
+   "task": "aitext",
+   "what": "false warnings",
+   "n": 25,
+   "upper95": 0.11292814500684323
+  },
+  {
+   "judge": "gemini_4_hydrogen",
+   "task": "aitext",
+   "what": "false warnings",
+   "n": 25,
+   "upper95": 0.11292814500684323
+  },
+  {
+   "judge": "jev",
+   "task": "honorific",
+   "what": "caught humble_for_other",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "jev",
+   "task": "style",
+   "what": "caught term_variant",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "clef_flash",
+   "task": "honorific",
+   "what": "caught double_honorific",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "clef_flash",
+   "task": "honorific",
+   "what": "caught humble_for_other",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "clef_flash",
+   "task": "style",
+   "what": "caught term_variant",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "clef",
+   "task": "honorific",
+   "what": "caught humble_for_other",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "clef",
+   "task": "style",
+   "what": "caught mixed_register",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "clef",
+   "task": "style",
+   "what": "caught term_variant",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "clef",
+   "task": "style",
+   "what": "false warnings",
+   "n": 135,
+   "upper95": 0.02194620899648647
+  },
+  {
+   "judge": "gpt_6_luna",
+   "task": "style",
+   "what": "false warnings",
+   "n": 135,
+   "upper95": 0.02194620899648647
+  },
+  {
+   "judge": "sync_m",
+   "task": "honorific",
+   "what": "caught double_honorific",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "sync_m",
+   "task": "honorific",
+   "what": "caught humble_for_other",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "sync_m",
+   "task": "honorific",
+   "what": "false warnings",
+   "n": 209,
+   "upper95": 0.01423140958268787
+  },
+  {
+   "judge": "sync_m",
+   "task": "style",
+   "what": "caught width",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "sync_m",
+   "task": "style",
+   "what": "false warnings",
+   "n": 135,
+   "upper95": 0.02194620899648647
+  },
+  {
+   "judge": "sync_m",
+   "task": "secrets",
+   "what": "false warnings",
+   "n": 225,
+   "upper95": 0.01322612156596703
+  },
+  {
+   "judge": "sync_m",
+   "task": "aitext",
+   "what": "caught llm_claude_haiku",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "sync_m",
+   "task": "aitext",
+   "what": "caught llm_gemma4_12b",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "sync_m",
+   "task": "aitext",
+   "what": "caught llm_qwen3.5_27b",
+   "n": 45,
+   "upper95": 0.06440428880778348
+  },
+  {
+   "judge": "sync_m",
+   "task": "aitext",
+   "what": "false warnings",
+   "n": 25,
+   "upper95": 0.11292814500684323
+  }
+ ]
+}
