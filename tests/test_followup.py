@@ -179,6 +179,20 @@ class PassBarTests(unittest.TestCase):
         self.assertIn("| j | **overall** | | | | **pass** |", md)
         self.assertNotIn("| baseline | **overall**", md)
 
+    def test_every_baseline_judge_carries_no_pass_bar(self):
+        stored = json.loads((followup_report.RESULTS / "followup_summary.json").read_text(encoding="utf-8"))
+        judges = stored["tasks"]["langid"]["judges"]
+        self.assertNotIn("pass_bar", judges["baseline"])
+        self.assertNotIn("pass_bar", judges["fasttext"])
+        self.assertIn("pass_bar", judges["claude_api_think"])
+
+    def test_committed_entries_keep_the_counts_the_charts_read(self):
+        stored = json.loads((followup_report.RESULTS / "followup_summary.json").read_text(encoding="utf-8"))
+        for t in stored["tasks"].values():
+            for e in t["judges"].values():
+                for c in [*e["pos"].values(), *e["neg"].values(), e["all_pos"], e["all_neg"]]:
+                    self.assertLessEqual({"k", "n"}, set(c))
+
     def test_committed_summary_keeps_its_keys_and_environment(self):
         stored = json.loads((followup_report.RESULTS / "followup_summary.json").read_text(encoding="utf-8"))
         rebuilt = followup_report.build(stored["environment"])

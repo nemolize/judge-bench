@@ -86,16 +86,10 @@ Rates with 95% Wilson intervals (`report.wilson`); caught = flagged positives / 
 | gemini_decision | appended_ja | | 0/40 = 0% [0%-9%] |
 | gemini_decision | (all negatives) | | 1/160 = 1% [0%-3%] |
 
-Pass bar (`pass_bar.md`): caught >= baseline + 10 points; false alarm <= max(baseline + 5 points, 10%); no-answer + error rate <= 2%. A judge with more than 5% errors on the task, or a class with fewer than 40 valid positives, is not measurable. The baseline row carries no verdict.
+Pass bar (`pass_bar.md`): caught >= baseline + 10 points; false alarm <= max(baseline + 5 points, 10%); no-answer + error rate <= 2%. A judge with more than 5% errors on the task, or a class with fewer than 40 valid positives, is not measurable. The baselines (`baseline`; on langid also `fasttext`) carry no verdict.
 
 | judge | class | caught | false alarm | no answer + error | verdict |
 |---|---|---|---|---|---|
-| fasttext | control_en | fail | pass | pass | fail |
-| fasttext | control_zh | fail | pass | pass | fail |
-| fasttext | mixed_en_main | pass | pass | pass | pass |
-| fasttext | appended_other | pass | pass | pass | pass |
-| fasttext | (all positives) | pass | pass | pass | pass |
-| fasttext | **overall** | | | | **fail** |
 | claude_api_off | control_en | fail | pass | pass | fail |
 | claude_api_off | control_zh | fail | pass | pass | fail |
 | claude_api_off | mixed_en_main | pass | pass | fail | fail |
@@ -183,7 +177,7 @@ Rates with 95% Wilson intervals (`report.wilson`); caught = flagged positives / 
 | gemini_decision | neg_email_role | | 0/40 = 0% [0%-9%] |
 | gemini_decision | (all negatives) | | 27/120 = 22% [16%-31%] |
 
-Pass bar (`pass_bar.md`): caught >= baseline + 10 points; false alarm <= max(baseline + 5 points, 10%); no-answer + error rate <= 2%. A judge with more than 5% errors on the task, or a class with fewer than 40 valid positives, is not measurable. The baseline row carries no verdict.
+Pass bar (`pass_bar.md`): caught >= baseline + 10 points; false alarm <= max(baseline + 5 points, 10%); no-answer + error rate <= 2%. A judge with more than 5% errors on the task, or a class with fewer than 40 valid positives, is not measurable. The baselines (`baseline`; on langid also `fasttext`) carry no verdict.
 
 | judge | class | caught | false alarm | no answer + error | verdict |
 |---|---|---|---|---|---|
@@ -274,7 +268,7 @@ Rates with 95% Wilson intervals (`report.wilson`); caught = flagged positives / 
 | gemini_decision | neg_invoice | | 0/40 = 0% [0%-9%] |
 | gemini_decision | (all negatives) | | 6/120 = 5% [2%-10%] |
 
-Pass bar (`pass_bar.md`): caught >= baseline + 10 points; false alarm <= max(baseline + 5 points, 10%); no-answer + error rate <= 2%. A judge with more than 5% errors on the task, or a class with fewer than 40 valid positives, is not measurable. The baseline row carries no verdict.
+Pass bar (`pass_bar.md`): caught >= baseline + 10 points; false alarm <= max(baseline + 5 points, 10%); no-answer + error rate <= 2%. A judge with more than 5% errors on the task, or a class with fewer than 40 valid positives, is not measurable. The baselines (`baseline`; on langid also `fasttext`) carry no verdict.
 
 | judge | class | caught | false alarm | no answer + error | verdict |
 |---|---|---|---|---|---|

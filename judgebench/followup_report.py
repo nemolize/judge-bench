@@ -17,6 +17,7 @@ RESULTS = ROOT / "results"
 TASKS = ["langid", "personal_data", "calendar"]
 JUDGES = ["baseline", "fasttext", "claude_api_off", "claude_api_think", "gemma4_12b", "gemma4_12b_think", "gemini_decision"]
 Z = 1.96
+REFERENCE_JUDGES = {"langid": {"baseline", "fasttext"}}  # pass_bar_followup.md's baselines: they set the bar and carry no verdict
 NO_REASONING_BELOW = 5  # output tokens: a reply under this holds no reasoning, only the verdict word
 
 
@@ -147,7 +148,7 @@ def build(env=None):
             summary["tasks"][task]["judges"][j] = entry
         base = summary["tasks"][task]["judges"].get("baseline")
         for j, entry in summary["tasks"][task]["judges"].items():
-            if base and j != "baseline":
+            if base and j not in REFERENCE_JUDGES.get(task, {"baseline"}):
                 entry["pass_bar"] = pass_bar(entry, base)
     items = datasets.load("langid")
     for j in JUDGES:
@@ -182,7 +183,7 @@ def markdown(summary):
             for c, v in [*e["neg"].items(), ("(all negatives)", e["all_neg"])]:
                 lines.append(f"| {j} | {c} | | {rate(v['k'], v['n'])} |")
         lines += ["", "Pass bar (`pass_bar.md`): caught >= baseline + 10 points; false alarm <= max(baseline + 5 points, 10%); no-answer + error rate <= 2%. "
-                  f"A judge with more than {MAX_ERROR_RATE:.0%} errors on the task, or a class with fewer than {FLOOR} valid positives, is not measurable. The baseline row carries no verdict.", "",
+                  f"A judge with more than {MAX_ERROR_RATE:.0%} errors on the task, or a class with fewer than {FLOOR} valid positives, is not measurable. The baselines (`baseline`; on langid also `fasttext`) carry no verdict.", "",
                   "| judge | class | caught | false alarm | no answer + error | verdict |", "|---|---|---|---|---|---|"]
         mark = lambda ok: "pass" if ok else "fail"
         for j, e in t["judges"].items():

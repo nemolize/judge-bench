@@ -1234,41 +1234,6 @@
           "no_probability": null,
           "no_reasoning": 0,
           "noans": 0,
-          "pass_bar": {
-            "overall": "fail",
-            "rows": {
-              "(all positives)": {
-                "caught": true,
-                "false_alarm": true,
-                "no_answer": true,
-                "verdict": "pass"
-              },
-              "appended_other": {
-                "caught": true,
-                "false_alarm": true,
-                "no_answer": true,
-                "verdict": "pass"
-              },
-              "control_en": {
-                "caught": false,
-                "false_alarm": true,
-                "no_answer": true,
-                "verdict": "fail"
-              },
-              "control_zh": {
-                "caught": false,
-                "false_alarm": true,
-                "no_answer": true,
-                "verdict": "fail"
-              },
-              "mixed_en_main": {
-                "caught": true,
-                "false_alarm": true,
-                "no_answer": true,
-                "verdict": "pass"
-              }
-            }
-          },
           "pos": {
             "appended_other": {
               "err": 0,
