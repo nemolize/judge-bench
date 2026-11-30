@@ -50,8 +50,18 @@ def cell(summary, judge, task, cls, group):
     return c["k"] / c["n"] if c["n"] else None
 
 
-def draw(path, title, columns, group, summary, color):
-    rows = [(label, g, judge) for g, block in enumerate(ROWS) for judge, label in block]
+def followup_getter(summary, group):
+    def get(judge, column):
+        _, task, cls = column
+        if judge == "fasttext" and task != "langid":
+            return None
+        return cell(summary, judge, task, cls, group)
+    return get
+
+
+def draw(path, title, columns, getter, color, rows=ROWS, task_labels=TASK_LABELS):
+    """One heatmap. `columns` are (label, ...) tuples, `getter(judge, column)` gives a rate or None, `rows` are blocks of (judge, label)."""
+    rows = [(label, g, judge) for g, block in enumerate(rows) for judge, label in block]
     cw, ch, gap, left, top, gap_group = 1.2, 0.6, 0.05, 4.9, 1.7, 0.22
     ys, y, prev = [], top, 0
     for _, g, _ in rows:
@@ -66,16 +76,15 @@ def draw(path, title, columns, group, summary, color):
     ax.set_ylim(height, 0)
     ax.axis("off")
     ax.text(0.4, 0.5, title, fontsize=17, fontweight="bold", va="center", color="#222222")
-    for label, a, b in TASK_LABELS:
+    for label, a, b in task_labels:
         ax.text(left + cw * (a + b) / 2, 0.98, label, ha="center", va="center", fontsize=13, fontweight="bold", color="#444444")
         ax.plot([left + cw * a + 0.08, left + cw * b - 0.08], [1.18, 1.18], color="#bbbbbb", lw=1.2)
-    for j, (label, *_) in enumerate(columns):
-        ax.text(left + cw * j + cw / 2, top - 0.22, label, ha="center", va="center", fontsize=12.5, color="#222222", linespacing=1.15)
+    for j, column in enumerate(columns):
+        ax.text(left + cw * j + cw / 2, top - 0.22, column[0], ha="center", va="center", fontsize=12.5, color="#222222", linespacing=1.15)
     for (label, _, judge), y in zip(rows, ys):
         ax.text(left - 0.15, y + ch / 2, label, ha="right", va="center", fontsize=16, color="#222222")
-        for j, (_, task, cls) in enumerate(columns):
-            key = judge if not (judge == "fasttext" and task != "langid") else None
-            value = None if key is None else cell(summary, key, task, cls, group)
+        for j, column in enumerate(columns):
+            value = getter(judge, column)
             x = left + cw * j
             if value is None:
                 ax.add_patch(Rectangle((x + gap / 2, y), cw - gap, ch, color="#eeeeee", lw=0))
@@ -91,8 +100,8 @@ def draw(path, title, columns, group, summary, color):
 def main(out):
     out.mkdir(parents=True, exist_ok=True)
     summary = json.loads((ROOT / "results" / "followup_summary.json").read_text(encoding="utf-8"))
-    draw(out / "detect-heatmap.png", "検出率（検出すべき文に YES を返した割合）", DETECT_COLUMNS, "pos", summary, BLUE)
-    draw(out / "false-alarm-heatmap.png", "誤警報率（検出すべきでない文に YES を返した割合）", FALSE_ALARM_COLUMNS, "neg", summary, ORANGE)
+    draw(out / "detect-heatmap.png", "検出率（検出すべき文に YES を返した割合）", DETECT_COLUMNS, followup_getter(summary, "pos"), BLUE)
+    draw(out / "false-alarm-heatmap.png", "誤警報率（検出すべきでない文に YES を返した割合）", FALSE_ALARM_COLUMNS, followup_getter(summary, "neg"), ORANGE)
 
 
 if __name__ == "__main__":
