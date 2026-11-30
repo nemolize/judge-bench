@@ -5,7 +5,7 @@
 - email_personal: an address built as <given>.<family>@<reserved domain> (the negative is a role mailbox such as info@).
 
 The context sentence is drawn from one pool for positive and negative alike, so the value alone decides the label.
-Every value is generated: the digit strings are random, mobile numbers are 0X0-0000-XXXX, domains are the reserved
+Every value is generated: the digit strings are random, mobile numbers are 0X0-5550-XXXX, domains are the reserved
 example.com / example.org / example.net. No value is taken from a person or an assigned account.
 """
 from .common import item, rng
@@ -42,14 +42,19 @@ def _my_number(r, valid):
     return f"{d[:4]} {d[4:8]} {d[8:]}" if r.random() < 0.5 else d
 
 
+MOBILE_BLOCK = "5550"  # fixed fake middle block: never 0000, so no value reads as a 0800 toll-free number
+
+
 def _mobile(r):
-    return f"0{r.choice('789')}0-0000-{r.randrange(10000):04d}"
+    return f"0{r.choice('789')}0-{MOBILE_BLOCK}-{r.randrange(10000):04d}"
 
 
 def _other_phone(r):
     if r.random() < 0.5:
         return f"0120-{r.randrange(100, 1000)}-{r.randrange(100, 1000)}"
-    return f"{r.choice(['03', '06', '052', '011'])}-{r.randrange(1000, 10000)}-{r.randrange(1000, 10000)}"
+    if r.random() < 0.5:
+        return f"{r.choice(['03', '06'])}-{r.randrange(1000, 10000)}-{r.randrange(1000, 10000)}"
+    return f"{r.choice(['052', '011'])}-{r.randrange(100, 1000)}-{r.randrange(1000, 10000)}"
 
 
 def _personal_email(r, used):

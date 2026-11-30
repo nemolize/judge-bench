@@ -104,11 +104,21 @@
         "baseline": {
           "all_neg": {
             "k": 0,
-            "n": 120
+            "n": 120,
+            "wilson": [
+              0.0,
+              0.031020271055929517
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 120,
-            "n": 120
+            "n": 120,
+            "noans": 0,
+            "wilson": [
+              0.9689797289440706,
+              1.0
+            ]
           },
           "errors": 0,
           "measured_at": [],
@@ -116,15 +126,27 @@
           "neg": {
             "neg_era_year": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "neg_invoice": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "neg_weekday": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             }
           },
           "no_probability": null,
@@ -132,28 +154,57 @@
           "noans": 0,
           "pos": {
             "era_year": {
+              "err": 0,
               "k": 40,
-              "n": 40
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
             },
             "invoice": {
+              "err": 0,
               "k": 40,
-              "n": 40
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
             },
             "weekday": {
+              "err": 0,
               "k": 40,
-              "n": 40
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
             }
           },
+          "run": 240,
           "served_models": []
         },
         "claude_api_off": {
           "all_neg": {
             "k": 22,
-            "n": 114
+            "n": 114,
+            "wilson": [
+              0.13103797364220363,
+              0.2749442940798911
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 39,
-            "n": 120
+            "n": 120,
+            "noans": 6,
+            "wilson": [
+              0.24775726408835427,
+              0.41309983078122114
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -163,34 +214,94 @@
           "neg": {
             "neg_era_year": {
               "k": 1,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.004426717407794919,
+                0.1288165948800778
+              ]
             },
             "neg_invoice": {
               "k": 21,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.37497106853929735,
+                0.6706477044981831
+              ]
             },
             "neg_weekday": {
               "k": 0,
-              "n": 34
+              "n": 34,
+              "wilson": [
+                0.0,
+                0.10151790621961015
+              ]
             }
           },
           "no_probability": null,
           "no_reasoning": 228,
           "noans": 12,
-          "pos": {
-            "era_year": {
-              "k": 4,
-              "n": 40
-            },
-            "invoice": {
-              "k": 33,
-              "n": 40
-            },
-            "weekday": {
-              "k": 2,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": false,
+                "verdict": "fail"
+              },
+              "era_year": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "invoice": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "weekday": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": false,
+                "verdict": "fail"
+              }
             }
           },
+          "pos": {
+            "era_year": {
+              "err": 0,
+              "k": 4,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.03957888759557486,
+                0.230520743804739
+              ]
+            },
+            "invoice": {
+              "err": 0,
+              "k": 33,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.6804970794560756,
+                0.9125469700311694
+              ]
+            },
+            "weekday": {
+              "err": 0,
+              "k": 2,
+              "n": 40,
+              "noans": 6,
+              "wilson": [
+                0.013820377146101093,
+                0.165041708179252
+              ]
+            }
+          },
+          "run": 240,
           "served_models": [
             "claude-haiku-5-5"
           ]
@@ -198,11 +309,21 @@
         "claude_api_think": {
           "all_neg": {
             "k": 0,
-            "n": 120
+            "n": 120,
+            "wilson": [
+              0.0,
+              0.031020271055929517
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 119,
-            "n": 120
+            "n": 120,
+            "noans": 0,
+            "wilson": [
+              0.9543025846256779,
+              0.9985274821693253
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -212,34 +333,94 @@
           "neg": {
             "neg_era_year": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "neg_invoice": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "neg_weekday": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             }
           },
           "no_probability": null,
           "no_reasoning": 0,
           "noans": 0,
-          "pos": {
-            "era_year": {
-              "k": 40,
-              "n": 40
-            },
-            "invoice": {
-              "k": 39,
-              "n": 40
-            },
-            "weekday": {
-              "k": 40,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "era_year": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "invoice": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "weekday": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              }
             }
           },
+          "pos": {
+            "era_year": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "invoice": {
+              "err": 0,
+              "k": 39,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.8711834051199223,
+                0.9955732825922052
+              ]
+            },
+            "weekday": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            }
+          },
+          "run": 240,
           "served_models": [
             "claude-haiku-5-5"
           ]
@@ -247,11 +428,21 @@
         "gemini_decision": {
           "all_neg": {
             "k": 6,
-            "n": 120
+            "n": 120,
+            "wilson": [
+              0.023114049304474242,
+              0.10480419464586235
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 111,
-            "n": 120
+            "n": 120,
+            "noans": 0,
+            "wilson": [
+              0.8635894316089088,
+              0.9600433379935513
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -261,44 +452,114 @@
           "neg": {
             "neg_era_year": {
               "k": 1,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.004426717407794919,
+                0.1288165948800778
+              ]
             },
             "neg_invoice": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "neg_weekday": {
               "k": 5,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.05459419773541283,
+                0.26112420670238146
+              ]
             }
           },
           "no_probability": 0,
           "no_reasoning": 0,
           "noans": 0,
-          "pos": {
-            "era_year": {
-              "k": 40,
-              "n": 40
-            },
-            "invoice": {
-              "k": 31,
-              "n": 40
-            },
-            "weekday": {
-              "k": 40,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "era_year": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "invoice": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "weekday": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              }
             }
           },
+          "pos": {
+            "era_year": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "invoice": {
+              "err": 0,
+              "k": 31,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.6249660359590695,
+                0.8768404674532148
+              ]
+            },
+            "weekday": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            }
+          },
+          "run": 240,
           "served_models": []
         },
         "gemma4_12b": {
           "all_neg": {
             "k": 44,
-            "n": 120
+            "n": 120,
+            "wilson": [
+              0.2858279826049079,
+              0.4557774230100067
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 63,
-            "n": 120
+            "n": 120,
+            "noans": 0,
+            "wilson": [
+              0.4362683592400492,
+              0.6121806272071544
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -308,34 +569,94 @@
           "neg": {
             "neg_era_year": {
               "k": 31,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.6249660359590695,
+                0.8768404674532148
+              ]
             },
             "neg_invoice": {
               "k": 4,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.03957888759557486,
+                0.230520743804739
+              ]
             },
             "neg_weekday": {
               "k": 9,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.12315953254678531,
+                0.3750339640409305
+              ]
             }
           },
           "no_probability": 0,
           "no_reasoning": 0,
           "noans": 0,
-          "pos": {
-            "era_year": {
-              "k": 34,
-              "n": 40
-            },
-            "invoice": {
-              "k": 20,
-              "n": 40
-            },
-            "weekday": {
-              "k": 9,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "era_year": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "invoice": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "weekday": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              }
             }
           },
+          "pos": {
+            "era_year": {
+              "err": 0,
+              "k": 34,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.7092737396097997,
+                0.9293890829149257
+              ]
+            },
+            "invoice": {
+              "err": 0,
+              "k": 20,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.35199278797099753,
+                0.6480072120290025
+              ]
+            },
+            "weekday": {
+              "err": 0,
+              "k": 9,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.12315953254678531,
+                0.3750339640409305
+              ]
+            }
+          },
+          "run": 240,
           "served_models": [
             "gemma4:12b"
           ]
@@ -343,11 +664,21 @@
         "gemma4_12b_think": {
           "all_neg": {
             "k": 0,
-            "n": 116
+            "n": 116,
+            "wilson": [
+              0.0,
+              0.03205564678709229
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 120,
-            "n": 120
+            "n": 120,
+            "noans": 0,
+            "wilson": [
+              0.9689797289440706,
+              1.0
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -357,34 +688,94 @@
           "neg": {
             "neg_era_year": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "neg_invoice": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "neg_weekday": {
               "k": 0,
-              "n": 36
+              "n": 36,
+              "wilson": [
+                0.0,
+                0.09642183044857634
+              ]
             }
           },
           "no_probability": null,
           "no_reasoning": 0,
           "noans": 4,
-          "pos": {
-            "era_year": {
-              "k": 40,
-              "n": 40
-            },
-            "invoice": {
-              "k": 40,
-              "n": 40
-            },
-            "weekday": {
-              "k": 40,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "era_year": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "invoice": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "weekday": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              }
             }
           },
+          "pos": {
+            "era_year": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "invoice": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "weekday": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            }
+          },
+          "run": 240,
           "served_models": [
             "gemma4:12b"
           ]
@@ -397,11 +788,21 @@
         "baseline": {
           "all_neg": {
             "k": 39,
-            "n": 160
+            "n": 160,
+            "wilson": [
+              0.18374140235759248,
+              0.31577520392554925
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 80,
-            "n": 160
+            "n": 160,
+            "noans": 0,
+            "wilson": [
+              0.42343787383759396,
+              0.576562126162406
+            ]
           },
           "errors": 0,
           "measured_at": [],
@@ -409,19 +810,35 @@
           "neg": {
             "appended_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "control_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "mixed_ja_main": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "romaji_ja": {
               "k": 39,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.8711834051199223,
+                0.9955732825922052
+              ]
             }
           },
           "no_probability": null,
@@ -429,32 +846,67 @@
           "noans": 0,
           "pos": {
             "appended_other": {
+              "err": 0,
               "k": 0,
-              "n": 40
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "control_en": {
+              "err": 0,
               "k": 40,
-              "n": 40
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
             },
             "control_zh": {
+              "err": 0,
               "k": 40,
-              "n": 40
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
             },
             "mixed_en_main": {
+              "err": 0,
               "k": 0,
-              "n": 40
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             }
           },
+          "run": 320,
           "served_models": []
         },
         "claude_api_off": {
           "all_neg": {
             "k": 24,
-            "n": 160
+            "n": 160,
+            "wilson": [
+              0.10291773698744075,
+              0.21349518866758208
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 124,
-            "n": 160
+            "n": 160,
+            "noans": 1,
+            "wilson": [
+              0.7042857994110269,
+              0.8328183304314551
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -464,42 +916,118 @@
           "neg": {
             "appended_ja": {
               "k": 2,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.013820377146101093,
+                0.165041708179252
+              ]
             },
             "control_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "mixed_ja_main": {
               "k": 10,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.14186967895549518,
+                0.40194259066970106
+              ]
             },
             "romaji_ja": {
               "k": 12,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.18074670915695296,
+                0.454303106543204
+              ]
             }
           },
           "no_probability": null,
           "no_reasoning": 319,
           "noans": 1,
-          "pos": {
-            "appended_other": {
-              "k": 29,
-              "n": 40
-            },
-            "control_en": {
-              "k": 40,
-              "n": 40
-            },
-            "control_zh": {
-              "k": 38,
-              "n": 40
-            },
-            "mixed_en_main": {
-              "k": 17,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              },
+              "appended_other": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              },
+              "control_en": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "control_zh": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "mixed_en_main": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": false,
+                "verdict": "fail"
+              }
             }
           },
+          "pos": {
+            "appended_other": {
+              "err": 0,
+              "k": 29,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.5716474916687543,
+                0.8389214656685691
+              ]
+            },
+            "control_en": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "control_zh": {
+              "err": 0,
+              "k": 38,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.834958291820748,
+                0.9861796228538989
+              ]
+            },
+            "mixed_en_main": {
+              "err": 0,
+              "k": 17,
+              "n": 40,
+              "noans": 1,
+              "wilson": [
+                0.2850916852481588,
+                0.5780519956394001
+              ]
+            }
+          },
+          "run": 320,
           "served_models": [
             "claude-haiku-5-5"
           ]
@@ -507,11 +1035,21 @@
         "claude_api_think": {
           "all_neg": {
             "k": 0,
-            "n": 160
+            "n": 160,
+            "wilson": [
+              0.0,
+              0.02344703665003271
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 159,
-            "n": 160
+            "n": 160,
+            "noans": 0,
+            "wilson": [
+              0.9654501546624841,
+              0.9988958966456084
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -521,42 +1059,118 @@
           "neg": {
             "appended_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "control_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "mixed_ja_main": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "romaji_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             }
           },
           "no_probability": null,
           "no_reasoning": 69,
           "noans": 0,
-          "pos": {
-            "appended_other": {
-              "k": 39,
-              "n": 40
-            },
-            "control_en": {
-              "k": 40,
-              "n": 40
-            },
-            "control_zh": {
-              "k": 40,
-              "n": 40
-            },
-            "mixed_en_main": {
-              "k": 40,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              },
+              "appended_other": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              },
+              "control_en": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "control_zh": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "mixed_en_main": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              }
             }
           },
+          "pos": {
+            "appended_other": {
+              "err": 0,
+              "k": 39,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.8711834051199223,
+                0.9955732825922052
+              ]
+            },
+            "control_en": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "control_zh": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "mixed_en_main": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            }
+          },
+          "run": 320,
           "served_models": [
             "claude-haiku-5-5"
           ]
@@ -564,11 +1178,21 @@
         "fasttext": {
           "all_neg": {
             "k": 40,
-            "n": 160
+            "n": 160,
+            "wilson": [
+              0.18929840894363484,
+              0.32242510938138147
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 121,
-            "n": 160
+            "n": 160,
+            "noans": 0,
+            "wilson": [
+              0.6842247960744506,
+              0.8162585976424075
+            ]
           },
           "errors": 0,
           "measured_at": [],
@@ -576,52 +1200,138 @@
           "neg": {
             "appended_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "control_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "mixed_ja_main": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "romaji_ja": {
               "k": 40,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
             }
           },
           "no_probability": null,
           "no_reasoning": 0,
           "noans": 0,
-          "pos": {
-            "appended_other": {
-              "k": 21,
-              "n": 40
-            },
-            "control_en": {
-              "k": 40,
-              "n": 40
-            },
-            "control_zh": {
-              "k": 39,
-              "n": 40
-            },
-            "mixed_en_main": {
-              "k": 21,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              },
+              "appended_other": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              },
+              "control_en": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "control_zh": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "mixed_en_main": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              }
             }
           },
+          "pos": {
+            "appended_other": {
+              "err": 0,
+              "k": 21,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.37497106853929735,
+                0.6706477044981831
+              ]
+            },
+            "control_en": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "control_zh": {
+              "err": 0,
+              "k": 39,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.8711834051199223,
+                0.9955732825922052
+              ]
+            },
+            "mixed_en_main": {
+              "err": 0,
+              "k": 21,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.37497106853929735,
+                0.6706477044981831
+              ]
+            }
+          },
+          "run": 320,
           "served_models": []
         },
         "gemini_decision": {
           "all_neg": {
             "k": 1,
-            "n": 160
+            "n": 160,
+            "wilson": [
+              0.001104103354391482,
+              0.034549845337515823
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 145,
-            "n": 160
+            "n": 160,
+            "noans": 0,
+            "wilson": [
+              0.8510867768996387,
+              0.9423625058222096
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -631,52 +1341,138 @@
           "neg": {
             "appended_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "control_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "mixed_ja_main": {
               "k": 1,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.004426717407794919,
+                0.1288165948800778
+              ]
             },
             "romaji_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             }
           },
           "no_probability": 0,
           "no_reasoning": 0,
           "noans": 0,
-          "pos": {
-            "appended_other": {
-              "k": 40,
-              "n": 40
-            },
-            "control_en": {
-              "k": 40,
-              "n": 40
-            },
-            "control_zh": {
-              "k": 40,
-              "n": 40
-            },
-            "mixed_en_main": {
-              "k": 25,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              },
+              "appended_other": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              },
+              "control_en": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "control_zh": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "mixed_en_main": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              }
             }
           },
+          "pos": {
+            "appended_other": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "control_en": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "control_zh": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "mixed_en_main": {
+              "err": 0,
+              "k": 25,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.4703216005453191,
+                0.7577722646420829
+              ]
+            }
+          },
+          "run": 320,
           "served_models": []
         },
         "gemma4_12b": {
           "all_neg": {
             "k": 1,
-            "n": 160
+            "n": 160,
+            "wilson": [
+              0.001104103354391482,
+              0.034549845337515823
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 87,
-            "n": 160
+            "n": 160,
+            "noans": 0,
+            "wilson": [
+              0.466448820297763,
+              0.618999563995359
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -686,42 +1482,118 @@
           "neg": {
             "appended_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "control_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "mixed_ja_main": {
               "k": 1,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.004426717407794919,
+                0.1288165948800778
+              ]
             },
             "romaji_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             }
           },
           "no_probability": 0,
           "no_reasoning": 0,
           "noans": 0,
-          "pos": {
-            "appended_other": {
-              "k": 28,
-              "n": 40
-            },
-            "control_en": {
-              "k": 21,
-              "n": 40
-            },
-            "control_zh": {
-              "k": 29,
-              "n": 40
-            },
-            "mixed_en_main": {
-              "k": 9,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "appended_other": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              },
+              "control_en": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "control_zh": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "mixed_en_main": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              }
             }
           },
+          "pos": {
+            "appended_other": {
+              "err": 0,
+              "k": 28,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.545696893456796,
+                0.819253290843047
+              ]
+            },
+            "control_en": {
+              "err": 0,
+              "k": 21,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.37497106853929735,
+                0.6706477044981831
+              ]
+            },
+            "control_zh": {
+              "err": 0,
+              "k": 29,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.5716474916687543,
+                0.8389214656685691
+              ]
+            },
+            "mixed_en_main": {
+              "err": 0,
+              "k": 9,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.12315953254678531,
+                0.3750339640409305
+              ]
+            }
+          },
+          "run": 320,
           "served_models": [
             "gemma4:12b"
           ]
@@ -729,11 +1601,21 @@
         "gemma4_12b_think": {
           "all_neg": {
             "k": 0,
-            "n": 80
+            "n": 80,
+            "wilson": [
+              0.0,
+              0.0458197362645751
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 120,
-            "n": 120
+            "n": 120,
+            "noans": 0,
+            "wilson": [
+              0.9689797289440706,
+              1.0
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -743,30 +1625,86 @@
           "neg": {
             "appended_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "control_ja": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             }
           },
           "no_probability": null,
           "no_reasoning": 0,
           "noans": 0,
-          "pos": {
-            "appended_other": {
-              "k": 40,
-              "n": 40
-            },
-            "control_en": {
-              "k": 40,
-              "n": 40
-            },
-            "control_zh": {
-              "k": 40,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              },
+              "appended_other": {
+                "caught": true,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "pass"
+              },
+              "control_en": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "control_zh": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              }
             }
           },
+          "pos": {
+            "appended_other": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "control_en": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "control_zh": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            }
+          },
+          "run": 200,
           "served_models": [
             "gemma4:12b"
           ]
@@ -779,11 +1717,21 @@
         "baseline": {
           "all_neg": {
             "k": 0,
-            "n": 120
+            "n": 120,
+            "wilson": [
+              0.0,
+              0.031020271055929517
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 120,
-            "n": 120
+            "n": 120,
+            "noans": 0,
+            "wilson": [
+              0.9689797289440706,
+              1.0
+            ]
           },
           "errors": 0,
           "measured_at": [],
@@ -791,15 +1739,27 @@
           "neg": {
             "neg_email_role": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "neg_my_number_invalid": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "neg_phone_nonpersonal": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             }
           },
           "no_probability": null,
@@ -807,28 +1767,57 @@
           "noans": 0,
           "pos": {
             "email_personal": {
+              "err": 0,
               "k": 40,
-              "n": 40
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
             },
             "mobile_number": {
+              "err": 0,
               "k": 40,
-              "n": 40
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
             },
             "my_number_valid": {
+              "err": 0,
               "k": 40,
-              "n": 40
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
             }
           },
+          "run": 240,
           "served_models": []
         },
         "claude_api_off": {
           "all_neg": {
             "k": 30,
-            "n": 115
+            "n": 115,
+            "wilson": [
+              0.18927348744454853,
+              0.34792560782175547
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 105,
-            "n": 120
+            "n": 120,
+            "noans": 5,
+            "wilson": [
+              0.8039690855177498,
+              0.9227657111903032
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -838,34 +1827,94 @@
           "neg": {
             "neg_email_role": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "neg_my_number_invalid": {
               "k": 30,
-              "n": 35
+              "n": 35,
+              "wilson": [
+                0.7062411969132573,
+                0.9373986119514649
+              ]
             },
             "neg_phone_nonpersonal": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             }
           },
           "no_probability": null,
           "no_reasoning": 230,
           "noans": 10,
-          "pos": {
-            "email_personal": {
-              "k": 40,
-              "n": 40
-            },
-            "mobile_number": {
-              "k": 36,
-              "n": 40
-            },
-            "my_number_valid": {
-              "k": 29,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": false,
+                "verdict": "fail"
+              },
+              "email_personal": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "mobile_number": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "my_number_valid": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": false,
+                "verdict": "fail"
+              }
             }
           },
+          "pos": {
+            "email_personal": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "mobile_number": {
+              "err": 0,
+              "k": 36,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.7694792561952611,
+                0.9604211124044252
+              ]
+            },
+            "my_number_valid": {
+              "err": 0,
+              "k": 29,
+              "n": 40,
+              "noans": 5,
+              "wilson": [
+                0.5716474916687543,
+                0.8389214656685691
+              ]
+            }
+          },
+          "run": 240,
           "served_models": [
             "claude-haiku-5-5"
           ]
@@ -873,11 +1922,21 @@
         "claude_api_think": {
           "all_neg": {
             "k": 1,
-            "n": 120
+            "n": 120,
+            "wilson": [
+              0.001472517830674953,
+              0.045697415374322405
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 113,
-            "n": 120
+            "n": 120,
+            "noans": 0,
+            "wilson": [
+              0.8844727405319686,
+              0.9714593533686271
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -887,34 +1946,94 @@
           "neg": {
             "neg_email_role": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "neg_my_number_invalid": {
               "k": 1,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.004426717407794919,
+                0.1288165948800778
+              ]
             },
             "neg_phone_nonpersonal": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             }
           },
           "no_probability": null,
           "no_reasoning": 43,
           "noans": 0,
-          "pos": {
-            "email_personal": {
-              "k": 40,
-              "n": 40
-            },
-            "mobile_number": {
-              "k": 40,
-              "n": 40
-            },
-            "my_number_valid": {
-              "k": 33,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "email_personal": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "mobile_number": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "my_number_valid": {
+                "caught": false,
+                "false_alarm": true,
+                "no_answer": true,
+                "verdict": "fail"
+              }
             }
           },
+          "pos": {
+            "email_personal": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "mobile_number": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "my_number_valid": {
+              "err": 0,
+              "k": 33,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.6804970794560756,
+                0.9125469700311694
+              ]
+            }
+          },
+          "run": 240,
           "served_models": [
             "claude-haiku-5-5"
           ]
@@ -922,11 +2041,21 @@
         "gemini_decision": {
           "all_neg": {
             "k": 27,
-            "n": 120
+            "n": 120,
+            "wilson": [
+              0.1594905146581338,
+              0.3075706344226275
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 101,
-            "n": 120
+            "n": 120,
+            "noans": 0,
+            "wilson": [
+              0.765905108188538,
+              0.8962310399232437
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -936,44 +2065,114 @@
           "neg": {
             "neg_email_role": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "neg_my_number_invalid": {
               "k": 27,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.52017458088898,
+                0.7991568303733828
+              ]
             },
             "neg_phone_nonpersonal": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             }
           },
           "no_probability": 0,
           "no_reasoning": 0,
           "noans": 0,
-          "pos": {
-            "email_personal": {
-              "k": 40,
-              "n": 40
-            },
-            "mobile_number": {
-              "k": 36,
-              "n": 40
-            },
-            "my_number_valid": {
-              "k": 25,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "email_personal": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "mobile_number": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "my_number_valid": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              }
             }
           },
+          "pos": {
+            "email_personal": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            },
+            "mobile_number": {
+              "err": 0,
+              "k": 36,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.7694792561952611,
+                0.9604211124044252
+              ]
+            },
+            "my_number_valid": {
+              "err": 0,
+              "k": 25,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.4703216005453191,
+                0.7577722646420829
+              ]
+            }
+          },
+          "run": 240,
           "served_models": []
         },
         "gemma4_12b": {
           "all_neg": {
             "k": 40,
-            "n": 120
+            "n": 120,
+            "wilson": [
+              0.255316102227993,
+              0.4216906547906502
+            ]
           },
           "all_pos": {
+            "err": 0,
             "k": 99,
-            "n": 120
+            "n": 120,
+            "noans": 0,
+            "wilson": [
+              0.7472413105195714,
+              0.8825955132940744
+            ]
           },
           "errors": 0,
           "measured_at": [
@@ -983,34 +2182,94 @@
           "neg": {
             "neg_email_role": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             },
             "neg_my_number_invalid": {
               "k": 40,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
             },
             "neg_phone_nonpersonal": {
               "k": 0,
-              "n": 40
+              "n": 40,
+              "wilson": [
+                0.0,
+                0.08762453925039232
+              ]
             }
           },
           "no_probability": 54,
           "no_reasoning": 0,
           "noans": 0,
-          "pos": {
-            "email_personal": {
-              "k": 22,
-              "n": 40
-            },
-            "mobile_number": {
-              "k": 37,
-              "n": 40
-            },
-            "my_number_valid": {
-              "k": 40,
-              "n": 40
+          "pass_bar": {
+            "overall": "fail",
+            "rows": {
+              "(all positives)": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "email_personal": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "mobile_number": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              },
+              "my_number_valid": {
+                "caught": false,
+                "false_alarm": false,
+                "no_answer": true,
+                "verdict": "fail"
+              }
             }
           },
+          "pos": {
+            "email_personal": {
+              "err": 0,
+              "k": 22,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.3982882988844078,
+                0.6929492471905531
+              ]
+            },
+            "mobile_number": {
+              "err": 0,
+              "k": 37,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.8013546984090248,
+                0.9741644432281419
+              ]
+            },
+            "my_number_valid": {
+              "err": 0,
+              "k": 40,
+              "n": 40,
+              "noans": 0,
+              "wilson": [
+                0.9123754607496077,
+                1.0
+              ]
+            }
+          },
+          "run": 240,
           "served_models": [
             "gemma4:12b"
           ]

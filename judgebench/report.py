@@ -1,6 +1,7 @@
 """Turn per-item results into results/summary.md, judged against pass_bar.md."""
 import json
 import math
+from fractions import Fraction
 import re
 import statistics
 
@@ -105,6 +106,16 @@ def measurable(c, total_err, total_items):
     return c["n"] - c["err"] >= FLOOR and total_err <= MAX_ERROR_RATE * total_items
 
 
+def beating_conditions(caught, n_pos, bad, n_rows, fw_flagged, fw_n, base_caught, base_n_pos, base_fw_flagged, base_fw_n):
+    """pass_bar.md's three conditions for beating the baseline, as (caught, false warnings, no answer): caught at least
+    10 points above the baseline's; false warnings at most max(baseline + 5 points, 10%); no-answer + error rate (`bad` of
+    `n_rows`) at most 2%."""
+    base_n_pos, base_fw_n, n_pos, fw_n, n_rows = (max(x, 1) for x in (base_n_pos, base_fw_n, n_pos, fw_n, n_rows))
+    return (Fraction(caught, n_pos) - Fraction(base_caught, base_n_pos) >= Fraction(1, 10),  # exact: a float misses a limit hit exactly
+            Fraction(fw_flagged, fw_n) <= max(Fraction(base_fw_flagged, base_fw_n) + Fraction(1, 20), Fraction(1, 10)),
+            Fraction(bad, n_rows) <= Fraction(1, 50))
+
+
 def task_table(task, base_meta):
     items = datasets.load(task)
     scores = {j: score(items, r) for j in JUDGES if (r := load_results(j, task)) is not None}
@@ -122,9 +133,8 @@ def task_table(task, base_meta):
             elif base and j != "baseline":
                 b = base["pos"][cls] if cls in base["pos"] else {k: sum(x[k] for x in base["pos"].values()) for k in ("n", "caught")}
                 bn = base["neg"]
-                ok = (c["caught"] / c["n"] - b["caught"] / b["n"] >= 0.10
-                      and neg["flagged"] / max(neg["n"], 1) <= max(bn["flagged"] / max(bn["n"], 1) + 0.05, 0.10)
-                      and (c["noans"] + c["err"]) / c["n"] <= 0.02
+                ok = (all(beating_conditions(c["caught"], c["n"], c["noans"] + c["err"], c["n"], neg["flagged"], neg["n"],
+                                             b["caught"], b["n"], bn["flagged"], bn["n"]))
                       and (task != "aitext" or balanced_accuracy_bound(items, load_results(j, task))[1] > 0.5))
                 verdict = "yes" if ok else "no"
             lines.append(f"| {j} | {cls} | {rate(c['caught'], c['n'])} | {rate(neg['flagged'], neg['n'])} | {c['noans']} | {c['err']} | {verdict} |")
