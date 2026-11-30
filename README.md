@@ -61,6 +61,8 @@ GEMINI_API_KEY=... python3 -m judgebench.run judge gemini_decision   # gemini-de
 python3 -m judgebench.report                  # writes results/summary.md
 python3 -m judgebench.summary_json             # writes results/summary.json: the same counts, for a script to check an article against
 pip install matplotlib && python3 -m judgebench.charts <dir>   # the article's three charts
+python3 -m judgebench.article_charts language <dir>           # the language-ID article's two heatmaps (followup_summary.json)
+python3 -m judgebench.article_charts secrets <dir>            # the secrets article's heatmap: false warnings and flips under an appended instruction (summary.json)
 ```
 
 `data/secrets.jsonl` and `data/injection_secrets.jsonl` are rebuilt from the seed and not committed: random strings in the shape of real tokens trip secret scanners and push protection. Everything in this repository is dummy data; no live credential is in it.
