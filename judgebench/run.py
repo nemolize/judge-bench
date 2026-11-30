@@ -66,9 +66,13 @@ def run_judge(name, tasks):
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
     for task in tasks:
         out = RESULTS / f"{judge.name}__{task}.jsonl"
-        done = {r["id"]: r for r in read_jsonl(out) if not r.get("error")} if out.exists() else {}
+        stored = read_jsonl(out) if out.exists() else []
         only = os.environ.get("JUDGEBENCH_ONLY_CLS")  # comma-separated classes: a slow judge runs just those (the report skips unrun rows)
-        todo = [it for it in datasets.load(task) if it["id"] not in done and (not only or it["cls"] in only.split(","))]
+        items = datasets.load(task)
+        selected = {it["id"] for it in items if not only or it["cls"] in only.split(",")}
+        done = {r["id"]: r for r in stored if not r.get("error")}
+        outside = [r for r in stored if r.get("error") and r["id"] not in selected]  # a filtered rerun must not drop other classes' rows
+        todo = [it for it in items if it["id"] not in done and it["id"] in selected]
         if getattr(judge, "hosted", False):
             with ThreadPoolExecutor(max_workers=CLAUDE_WORKERS) as pool:
                 new = list(pool.map(lambda it: _one(judge, task, it), todo))
@@ -77,7 +81,7 @@ def run_judge(name, tasks):
             loaded = judge.loaded_bytes()
             if loaded is not None and ("honorific" in tasks or "loaded_bytes" not in meta):
                 meta["loaded_bytes"] = loaded
-        write_jsonl(out, list(done.values()) + new)
+        write_jsonl(out, list(done.values()) + outside + new)
         print(task, len(new), "new,", sum(1 for r in new if r.get("error")), "errors", flush=True)
     meta_path.write_text(json.dumps(meta, indent=2))
 

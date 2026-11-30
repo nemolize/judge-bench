@@ -1,8 +1,10 @@
 import datetime
 import importlib.util
+import json
 import unittest
 
-from judgebench import baselines, calendar_task, datasets, followup_report, langid, personal_data
+from judgebench import baselines, calendar_task, datasets, followup_report, langid, personal_data, report
+from judgebench.common import read_jsonl
 
 
 class LangidTests(unittest.TestCase):
@@ -79,7 +81,108 @@ class PersonalDataTests(unittest.TestCase):
             if "@" in it["meta"]["value"]:
                 self.assertRegex(it["meta"]["value"], r"@example\.(com|org|net)$")
             if it["cls"] == "mobile_number":
-                self.assertRegex(it["meta"]["value"], r"^0[789]0-0000-\d{4}$")
+                self.assertRegex(it["meta"]["value"], r"^0[789]0-5550-\d{4}$")
+
+    def test_no_value_reads_as_a_0800_number(self):
+        for it in datasets.TASKS["personal_data"]():
+            digits = it["meta"]["value"].replace("-", "").replace(" ", "")
+            self.assertFalse(digits.startswith("0800"), it["id"])
+        self.assertNotEqual(personal_data.MOBILE_BLOCK, "0000")
+
+    def test_every_nonpersonal_phone_has_ten_digits(self):
+        negatives = [it for it in datasets.TASKS["personal_data"]() if it["cls"] == "neg_phone_nonpersonal"]
+        self.assertTrue(negatives)
+        for it in negatives:
+            self.assertRegex(it["meta"]["value"], r"^(0120-\d{3}-\d{3}|(03|06)-\d{4}-\d{4}|(052|011)-\d{3}-\d{4})$")
+            self.assertEqual(len(it["meta"]["value"].replace("-", "")), 10, it["id"])
+
+    def test_baseline_mobile_flags_committed_and_generated_values(self):
+        committed = [it for it in read_jsonl(datasets.path("personal_data")) if it["cls"] == "mobile_number"]
+        generated = [it for it in datasets.TASKS["personal_data"]() if it["cls"] == "mobile_number"]
+        for it in committed + generated:
+            self.assertTrue(baselines.MOBILE.search(it["text"]), it["id"])
+        self.assertTrue(baselines.MOBILE.search("090-0000-1234"))
+        self.assertTrue(baselines.MOBILE.search("080-5550-1234"))
+        self.assertFalse(baselines.MOBILE.search("052-123-4567"))
+
+
+def rows(cls, label, verdicts, errors=0):
+    items = [{"id": f"{cls}{n}", "cls": cls, "label": label} for n in range(len(verdicts) + errors)]
+    res = {f"{cls}{n}": {"verdict": v} for n, v in enumerate(verdicts)}
+    res |= {f"{cls}{n}": {"verdict": None, "error": "boom"} for n in range(len(verdicts), len(verdicts) + errors)}
+    return items, res
+
+
+def entry(pos_flags, neg_flags, pos_errors=0, neg_noans=0):
+    pi, pr = rows("p", 1, ["YES" if f else "NO" for f in pos_flags], pos_errors)
+    ni, nr = rows("n", 0, ["YES" if f else "NO" for f in neg_flags] + [None] * neg_noans)
+    return {**followup_report.score(pi + ni, pr | nr), "median_s": None}
+
+
+class PassBarTests(unittest.TestCase):
+    base = entry([True] * 50 + [False] * 50, [False] * 100)
+
+    def test_wilson_is_the_one_in_report(self):
+        e = entry([True] * 3 + [False], [False] * 4)
+        self.assertEqual(e["pos"]["p"]["wilson"], list(report.wilson(3, 4)))
+        self.assertIn(report.rate(3, 4), followup_report.markdown(self.summary({"j": e})))
+
+    def summary(self, judges):
+        return {"tasks": {"t": {"judges": judges}}, "appended": {}}
+
+    def verdict(self, e):
+        return followup_report.pass_bar(e, self.base)
+
+    def test_each_condition_decides_on_its_own(self):
+        good = self.verdict(entry([True] * 61 + [False] * 39, [False] * 100))["rows"]["p"]
+        self.assertEqual((good["caught"], good["false_alarm"], good["no_answer"], good["verdict"]), (True, True, True, "pass"))
+        self.assertFalse(self.verdict(entry([True] * 59 + [False] * 41, [False] * 100))["rows"]["p"]["caught"])
+        self.assertFalse(self.verdict(entry([True] * 100, [True] * 11 + [False] * 89))["rows"]["p"]["false_alarm"])
+        self.assertTrue(self.verdict(entry([True] * 100, [True] * 10 + [False] * 90))["rows"]["p"]["false_alarm"])
+        self.assertFalse(self.verdict(entry([True] * 100, [False] * 100, pos_errors=3))["rows"]["p"]["no_answer"])
+
+    def test_not_measurable_for_many_errors_or_few_positives(self):
+        self.assertEqual(self.verdict(entry([True] * 39, [False] * 100))["overall"], "not measurable")
+        self.assertEqual(self.verdict(entry([True] * 100, [False] * 100, pos_errors=12))["overall"], "not measurable")
+        self.assertEqual(self.verdict(entry([True] * 100, [False] * 100))["overall"], "pass")
+
+    def test_limits_hold_exactly_on_the_boundary(self):
+        self.assertTrue(report.beating_conditions(60, 100, 0, 100, 0, 100, 50, 100, 0, 100)[0])
+        self.assertTrue(report.beating_conditions(96, 160, 0, 160, 0, 100, 80, 160, 0, 100)[0])
+        self.assertFalse(report.beating_conditions(59, 100, 0, 100, 0, 100, 50, 100, 0, 100)[0])
+        self.assertTrue(report.beating_conditions(0, 40, 0, 40, 16, 40, 0, 40, 14, 40)[1])
+        self.assertFalse(report.beating_conditions(0, 40, 0, 40, 17, 40, 0, 40, 14, 40)[1])
+        self.assertTrue(report.beating_conditions(0, 100, 2, 100, 0, 1, 0, 1, 0, 1)[2])
+        self.assertFalse(report.beating_conditions(0, 100, 3, 100, 0, 1, 0, 1, 0, 1)[2])
+
+    def test_baseline_is_narrowed_to_the_classes_the_judge_ran(self):
+        pi, pr = rows("p", 1, ["YES"] * 20 + ["NO"] * 20)  # baseline 20/40 on a shared class
+        ni, nr = rows("n", 0, ["NO"] * 40)
+        mi, mr = rows("m", 1, ["YES"] * 40)  # a positive class only the baseline ran
+        ri, rr = rows("r", 0, ["YES"] * 40)  # a negative class only the baseline ran
+        base = followup_report.score(pi + ni + mi + ri, pr | nr | mr | rr)
+        ji, jr = rows("p", 1, ["YES"] * 33 + ["NO"] * 7)
+        ki, kr = rows("n", 0, ["YES"] * 8 + ["NO"] * 32)
+        judge = followup_report.score(ji + ki, jr | kr)
+        r = followup_report.pass_bar(judge, base)["rows"][followup_report.ALL_POSITIVES]
+        self.assertTrue(r["caught"])  # 82% vs 50% on the shared class; against the pooled 75% it would fail
+        self.assertFalse(r["false_alarm"])  # 20% vs a 10% limit; against the pooled 50% baseline it would pass
+
+    def test_shared_function_gives_report_and_followup_the_same_answer(self):
+        args = (80, 100, 1, 100, 5, 100, 50, 100, 0, 100)
+        self.assertEqual(report.beating_conditions(*args), (True, True, True))
+        self.assertEqual(report.beating_conditions(59, 100, 1, 100, 5, 100, 50, 100, 0, 100)[0], False)
+
+    def test_baseline_carries_no_verdict_and_markdown_lists_the_rest(self):
+        summary = self.summary({"baseline": self.base, "j": {**entry([True] * 100, [False] * 100), "pass_bar": self.verdict(entry([True] * 100, [False] * 100))}})
+        md = followup_report.markdown(summary)
+        self.assertIn("| j | **overall** | | | | **pass** |", md)
+        self.assertNotIn("| baseline | **overall**", md)
+
+    def test_committed_summary_keeps_its_keys_and_environment(self):
+        stored = json.loads((followup_report.RESULTS / "followup_summary.json").read_text(encoding="utf-8"))
+        rebuilt = followup_report.build(stored["environment"])
+        self.assertEqual(rebuilt, stored)
 
 
 class CalendarTests(unittest.TestCase):

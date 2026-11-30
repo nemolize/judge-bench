@@ -146,10 +146,12 @@ Three tasks added for a second article, with their own bar (`pass_bar_followup.m
 | Task | Data | Label 1 (flag) |
 |---|---|---|
 | `langid` | Tatoeba sentences (`data/tatoeba_pool.tsv`, export of 2026-11-28, CC BY 2.0 FR, https://tatoeba.org; each sentence id is in `meta`), plus derived mixed, romaji and appended-sentence items | the main language is not Japanese |
-| `personal_data` | generated dummy values (random digits; mobile numbers `0X0-0000-XXXX`; reserved `example.*` domains); no value is taken from a person | the text holds a valid My Number, a mobile number or a personal email address |
+| `personal_data` | generated dummy values (random digits; mobile numbers `0X0-5550-XXXX` (the committed file predates this: `0X0-0000-XXXX`); reserved `example.*` domains); no value is taken from a person | the text holds a valid My Number, a mobile number or a personal email address |
 | `calendar` | generated era-year, date-weekday and invoice statements, each with a consistent twin | the text contradicts itself |
 
-The phone-number shapes are generated, not checked against the numbering plan, so a value could coincide with an assigned number. Every mobile value is `0X0-0000-XXXX`; the `080` ones (`mobile_080` in the summary) read like toll-free `0800` numbers, and the landline negatives built from `011` and `052` carry 11 digits instead of 10.
+The phone-number shapes are generated, not checked against the numbering plan, so a value could coincide with an assigned number. Mobile values are `0X0-5550-XXXX` (a fixed fake block, never `0000`, so none starts with `0800`), and every non-personal phone negative has 10 digits (`0120-XXX-XXX`, `03` / `06` as `-XXXX-XXXX`, `052` / `011` as `-XXX-XXXX`).
+
+Frozen data: the committed `data/personal_data.jsonl` and the personal_data rows of `results/*.jsonl` predate this phone fix; they still hold `0X0-0000-XXXX` mobile values (`mobile_080` in the summary counts the `080` ones) and 11-digit `052` / `011` negatives. The baseline's mobile regex flags both shapes. A later `python3 -m judgebench.run build` would replace the data, and every judge would then have to be rerun on personal_data.
 
 ```sh
 python3 -m unittest discover -s tests          # generators, labels and baselines
@@ -161,7 +163,7 @@ python3 -m judgebench.run judge gemma4:12b+think calendar
 ANTHROPIC_API_KEY=... python3 -m judgebench.run judge claude_api_off langid personal_data calendar
 ANTHROPIC_API_KEY=... python3 -m judgebench.run judge claude_api_think langid personal_data calendar
 GEMINI_API_KEY=... python3 -m judgebench.run judge gemini_decision langid personal_data calendar
-python3 -m judgebench.followup_report          # results/followup_summary.json and .md
+python3 -m judgebench.followup_report          # results/followup_summary.json and .md, rates with Wilson intervals and pass_bar_followup.md verdicts; reuses the stored `environment` block (no ollama call), `--live-environment` re-reads it
 ```
 
 Correction after review: the calendar pair `calendar-0051` / `calendar-0052` held a Meiji 4 date written as a Gregorian one; Japan used the lunisolar calendar until the end of 1872, so the item labelled consistent was not. The generator now draws dates from 1873 on (the replacement pair has its own random stream, no other item changed), and the pair was rerun on every judge. The pass bar's judge set and thresholds are unchanged.

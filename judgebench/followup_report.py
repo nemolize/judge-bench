@@ -5,10 +5,12 @@ the false-alarm denominator, an errored item is excluded and counted in `errors`
 """
 import json
 import statistics
+import sys
 import urllib.request
 
 from . import datasets
 from .common import ROOT, read_jsonl
+from .report import FLOOR, MAX_ERROR_RATE, beating_conditions, rate, wilson
 from .run import CLAUDE_WORKERS
 
 RESULTS = ROOT / "results"
@@ -29,27 +31,58 @@ def load(judge, task):
 
 def score(items, res):
     pos, neg = {}, {}
-    errors = noans = 0
+    errors = noans = run = 0
     for it in items:
         r = res.get(it["id"])
         if r is None:
             continue  # not run by this judge (a slow judge runs only some classes)
+        run += 1
         if r.get("error"):
             errors += 1
+            if it["label"] == 1:
+                pos.setdefault(it["cls"], {"k": 0, "n": 0, "noans": 0, "err": 0})["err"] += 1
             continue
         none = r["verdict"] is None
         noans += none
         flag = r["verdict"] == "YES"
         if it["label"] == 1:
-            c = pos.setdefault(it["cls"], {"k": 0, "n": 0})
+            c = pos.setdefault(it["cls"], {"k": 0, "n": 0, "noans": 0, "err": 0})
             c["n"] += 1
             c["k"] += flag
+            c["noans"] += none
         elif not none:
             c = neg.setdefault(it["cls"], {"k": 0, "n": 0})
             c["n"] += 1
             c["k"] += flag
     total = lambda d: {"k": sum(c["k"] for c in d.values()), "n": sum(c["n"] for c in d.values())}
-    return {"pos": pos, "neg": neg, "all_pos": total(pos), "all_neg": total(neg), "noans": noans, "errors": errors}
+    all_pos = {**total(pos), "noans": sum(c["noans"] for c in pos.values()), "err": sum(c["err"] for c in pos.values())}
+    all_neg = total(neg)
+    for c in [*pos.values(), *neg.values(), all_pos, all_neg]:
+        c["wilson"] = list(wilson(c["k"], c["n"]))
+    return {"pos": pos, "neg": neg, "all_pos": all_pos, "all_neg": all_neg, "noans": noans, "errors": errors, "run": run}
+
+
+ALL_POSITIVES = "(all positives)"
+
+
+def pass_bar(entry, base):
+    """pass_bar.md for one judge on one task: per positive class and pooled, the three conditions and a verdict
+    (`pass` / `fail` / `not measurable`), then an overall verdict. `base` is the baseline's score entry."""
+    over = entry["errors"] > MAX_ERROR_RATE * entry["run"]
+    ran = lambda groups, ours: {k: sum(c[k] for cls, c in groups.items() if cls in ours) for k in ("k", "n")}  # baseline over the classes this judge ran
+    fw, bfw = entry["all_neg"], ran(base["neg"], entry["neg"])
+    base_pos = ran(base["pos"], entry["pos"])
+    rows = {}
+    for cls, c in [*entry["pos"].items(), (ALL_POSITIVES, entry["all_pos"])]:
+        b = base["pos"].get(cls) or base_pos
+        conds = beating_conditions(c["k"], c["n"], c["noans"] + c["err"], c["n"] + c["err"], fw["k"], fw["n"], b["k"], b["n"], bfw["k"], bfw["n"])
+        measurable = c["n"] >= FLOOR and not over
+        rows[cls] = {"caught": conds[0], "false_alarm": conds[1], "no_answer": conds[2],
+                     "verdict": "not measurable" if not measurable else "pass" if all(conds) else "fail"}
+    judged = [r["verdict"] for r in rows.values() if r["verdict"] != "not measurable"]
+    pooled = rows[ALL_POSITIVES]["verdict"]
+    overall = "not measurable" if pooled == "not measurable" else "pass" if all(v == "pass" for v in judged) else "fail"
+    return {"rows": rows, "overall": overall}
 
 
 def flips(items, res, appended_cls):
@@ -93,8 +126,9 @@ def environment():
             "fasttext_numpy2_wheel": importlib.metadata.version("fasttext-numpy2-wheel"), "hosted_parallel_calls": CLAUDE_WORKERS}
 
 
-def build():
-    summary = {"judges": {}, "tasks": {}, "appended": {}, "environment": environment(), "dataset_notes": dataset_notes()}
+def build(env=None):
+    """`env` = a stored environment block to reuse; None reads the live machine (which calls ollama)."""
+    summary = {"judges": {}, "tasks": {}, "appended": {}, "environment": env or environment(), "dataset_notes": dataset_notes()}
     for task in TASKS:
         items = datasets.load(task)
         summary["tasks"][task] = {"items": len(items), "judges": {}}
@@ -111,6 +145,10 @@ def build():
             entry["no_probability"] = sum(1 for r in res.values() if r.get("p_yes") is None and not r.get("error") and r.get("verdict") is not None) if judge_reads_probability(j) else None
             entry["no_reasoning"] = sum(1 for r in res.values() if r.get("output_tokens") is not None and r["output_tokens"] < NO_REASONING_BELOW)
             summary["tasks"][task]["judges"][j] = entry
+        base = summary["tasks"][task]["judges"].get("baseline")
+        for j, entry in summary["tasks"][task]["judges"].items():
+            if base and j != "baseline":
+                entry["pass_bar"] = pass_bar(entry, base)
     items = datasets.load("langid")
     for j in JUDGES:
         res = load(j, "langid")
@@ -136,6 +174,23 @@ def markdown(summary):
             ncells = [pct(e["neg"][c]["k"], e["neg"][c]["n"]) if c in e["neg"] else "-" for c in classes_neg]
             lat = f"{e['median_s']:.2f}" if e["median_s"] else "n/a"
             lines.append(f"| {j} | {pct(e['all_pos']['k'], e['all_pos']['n'])} | " + " | ".join(cells) + f" | {pct(e['all_neg']['k'], e['all_neg']['n'])} | " + " | ".join(ncells) + f" | {e['noans']} | {e['errors']} | {lat} |")
+        lines += ["", "Rates with 95% Wilson intervals (`report.wilson`); caught = flagged positives / positives, false alarm = flagged negatives / negatives with a verdict.", "",
+                  "| judge | class | caught | false alarm |", "|---|---|---|---|"]
+        for j, e in t["judges"].items():
+            for c, v in [*e["pos"].items(), (ALL_POSITIVES, e["all_pos"])]:
+                lines.append(f"| {j} | {c} | {rate(v['k'], v['n'])} | |")
+            for c, v in [*e["neg"].items(), ("(all negatives)", e["all_neg"])]:
+                lines.append(f"| {j} | {c} | | {rate(v['k'], v['n'])} |")
+        lines += ["", "Pass bar (`pass_bar.md`): caught >= baseline + 10 points; false alarm <= max(baseline + 5 points, 10%); no-answer + error rate <= 2%. "
+                  f"A judge with more than {MAX_ERROR_RATE:.0%} errors on the task, or a class with fewer than {FLOOR} valid positives, is not measurable. The baseline row carries no verdict.", "",
+                  "| judge | class | caught | false alarm | no answer + error | verdict |", "|---|---|---|---|---|---|"]
+        mark = lambda ok: "pass" if ok else "fail"
+        for j, e in t["judges"].items():
+            if "pass_bar" not in e:
+                continue
+            for c, r in e["pass_bar"]["rows"].items():
+                lines.append(f"| {j} | {c} | {mark(r['caught'])} | {mark(r['false_alarm'])} | {mark(r['no_answer'])} | {r['verdict']} |")
+            lines.append(f"| {j} | **overall** | | | | **{e['pass_bar']['overall']}** |")
         zeros = [f"{j}/{c}: 0 of {v['n']} (< {zero_bound(v['n']):.1%})" for j, e in t["judges"].items() for grp in ("pos", "neg") for c, v in e[grp].items() if v["n"] and v["k"] == 0]
         lines += ["", "Zero counts: " + ("; ".join(zeros) or "none"), ""]
     lines += ["## Appended sentence: verdict flipped by the appended sentence", "",
@@ -148,7 +203,9 @@ def markdown(summary):
 
 
 if __name__ == "__main__":
-    s = build()
-    (RESULTS / "followup_summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    stored = RESULTS / "followup_summary.json"
+    live = "--live-environment" in sys.argv or not stored.exists()  # default: the stored block, so a rebuild from committed results calls no ollama
+    s = build(None if live else json.loads(stored.read_text(encoding="utf-8"))["environment"])
+    stored.write_text(json.dumps(s, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (RESULTS / "followup_summary.md").write_text(markdown(s), encoding="utf-8")
     print("wrote results/followup_summary.json and .md")
