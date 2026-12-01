@@ -97,6 +97,7 @@
     "python": "3.12.15"
   },
   "judges": {},
+  "results_digest": "a83c5873ad25e26a070ab27ef03ad7d102d52cd034447408e9790900daf176fb",
   "tasks": {
     "calendar": {
       "items": 240,
@@ -252,13 +253,13 @@
               "era_year": {
                 "caught": false,
                 "false_alarm": false,
-                "no_answer": true,
+                "no_answer": false,
                 "verdict": "fail"
               },
               "invoice": {
                 "caught": false,
                 "false_alarm": false,
-                "no_answer": true,
+                "no_answer": false,
                 "verdict": "fail"
               },
               "weekday": {
@@ -780,7 +781,8 @@
             "gemma4:12b"
           ]
         }
-      }
+      },
+      "no_llm_needed": true
     },
     "langid": {
       "items": 320,
@@ -980,8 +982,8 @@
               "mixed_en_main": {
                 "caught": true,
                 "false_alarm": true,
-                "no_answer": false,
-                "verdict": "fail"
+                "no_answer": true,
+                "verdict": "pass"
               }
             }
           },
@@ -1674,7 +1676,8 @@
             "gemma4:12b"
           ]
         }
-      }
+      },
+      "no_llm_needed": false
     },
     "personal_data": {
       "items": 240,
@@ -1830,13 +1833,13 @@
               "email_personal": {
                 "caught": false,
                 "false_alarm": false,
-                "no_answer": true,
+                "no_answer": false,
                 "verdict": "fail"
               },
               "mobile_number": {
                 "caught": false,
                 "false_alarm": false,
-                "no_answer": true,
+                "no_answer": false,
                 "verdict": "fail"
               },
               "my_number_valid": {
@@ -2239,7 +2242,8 @@
             "gemma4:12b"
           ]
         }
-      }
+      },
+      "no_llm_needed": true
     }
   }
 }
