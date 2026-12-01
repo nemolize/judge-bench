@@ -80,6 +80,8 @@ def no_llm_needed(judges):
     if not base or not others:
         return False
     for e in others:
+        if not e["all_pos"]["n"] or not e["all_neg"]["n"]:
+            return False  # nothing to compare on one side
         bp, bn = baseline_on_ran_classes(e, base)
         share = lambda c: Fraction(c["k"], max(c["n"], 1))
         if share(bp) < share(e["all_pos"]) or share(bn) > share(e["all_neg"]):
@@ -98,7 +100,7 @@ def pass_bar(entry, base):
     for cls, c in [*entry["pos"].items(), (ALL_POSITIVES, entry["all_pos"])]:
         b = base["pos"].get(cls) or base_pos
         conds = beating_conditions(c["k"], c["n"], task_bad, task_rows, fw["k"], fw["n"], b["k"], b["n"], bfw["k"], bfw["n"])
-        measurable = c["n"] >= FLOOR and not over
+        measurable = c["n"] >= FLOOR and fw["n"] > 0 and not over  # no valid negative: the false-alarm rate is undefined
         rows[cls] = {"caught": conds[0], "false_alarm": conds[1], "no_answer": conds[2],
                      "verdict": "not measurable" if not measurable else "pass" if all(conds) else "fail"}
     judged = [r["verdict"] for r in rows.values() if r["verdict"] != "not measurable"]
@@ -231,7 +233,7 @@ def results_digest():
 def reusable_environment(stored):
     """The stored `environment` block, only for the results it was built from; else exit naming `--live-environment`
     (`measured_at` is a calendar date and the baselines carry none, so it cannot tell a rerun from the original)."""
-    if stored.get("results_digest") != results_digest():
+    if not stored.get("environment") or stored.get("results_digest") != results_digest():
         sys.exit("results/followup_summary.json was built from other results: rerun with --live-environment to read the environment from this machine")
     return stored["environment"]
 

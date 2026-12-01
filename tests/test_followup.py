@@ -192,6 +192,19 @@ class PassBarTests(unittest.TestCase):
         lax = {**followup_report.score(pi + ni, pr | nr), "median_s": None}
         self.assertTrue(self.verdict(lax)["rows"]["p"]["no_answer"])  # 3/200 = 1.5%; on the positives alone 3/100 would fail
 
+    def test_no_valid_negative_means_no_verdict_and_no_llm_needed_note(self):
+        pi, pr = rows("p", 1, ["YES"] * 98)
+        ni, nr = rows("n", 0, [None] * 2)  # every negative unanswered: false alarm 0/0, not 0%
+        e = {**followup_report.score(pi + ni, pr | nr), "median_s": None}
+        self.assertEqual(self.verdict(e)["overall"], "not measurable")
+        perfect = entry([True] * 60, [False] * 60)
+        self.assertFalse(followup_report.no_llm_needed({"baseline": perfect, "j": followup_report.score([], {})}))
+
+    def test_stored_environment_must_be_present(self):
+        with mock.patch.object(followup_report, "results_digest", return_value="d"):
+            with self.assertRaises(SystemExit):
+                followup_report.reusable_environment({"environment": {}, "results_digest": "d"})
+
     def test_calendar_think_shape_four_negative_no_answers_in_240_rows(self):
         self.assertTrue(self.verdict(entry([True] * 120, [False] * 116, neg_noans=4))["rows"]["p"]["no_answer"])
         self.assertFalse(self.verdict(entry([True] * 120, [False] * 115, neg_noans=5))["rows"]["p"]["no_answer"])
