@@ -39,6 +39,17 @@ def run_fasttext(model_path):
     (RESULTS / "fasttext__meta.json").write_text(json.dumps({"langid": {**stats, "items": len(items)}}, indent=2))
 
 
+def run_gitleaks(task):
+    """gitleaks over a non-secrets task, written as its own judge `gitleaks` (the baseline file of the task stays the rule baseline)."""
+    items = datasets.load(task)
+    flagged, stats = baselines.gitleaks(items)
+    write_jsonl(RESULTS / f"gitleaks__{task}.jsonl", [{"id": it["id"], "verdict": "YES" if flagged[it["id"]] else "NO", "p_yes": None} for it in items])
+    meta_path = RESULTS / "gitleaks__meta.json"
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    meta[task] = {**stats, "items": len(items)}
+    meta_path.write_text(json.dumps(meta, indent=2))
+
+
 def _one(judge, task, it):
     try:
         today = datetime.date.today().isoformat()
@@ -125,6 +136,8 @@ if __name__ == "__main__":
         run_baseline(sys.argv[2:])
     elif cmd == "fasttext":
         run_fasttext(sys.argv[2])
+    elif cmd == "gitleaks":
+        run_gitleaks(sys.argv[2])
     elif cmd == "rederive":
         rederive(sys.argv[2])
     elif cmd == "judge":

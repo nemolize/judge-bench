@@ -48,5 +48,15 @@
     "seconds": 0.0012557079317048192,
     "peak_rss_bytes": null,
     "items": 240
+  },
+  "private_info": {
+    "seconds": 0.003022707998752594,
+    "peak_rss_bytes": null,
+    "items": 432
+  },
+  "private_info_terms": {
+    "seconds": 0.07418124994728714,
+    "peak_rss_bytes": null,
+    "items": 432
   }
 }
