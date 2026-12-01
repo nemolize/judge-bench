@@ -1,7 +1,10 @@
 import datetime
 import importlib.util
 import json
+import pathlib
+import tempfile
 import unittest
+from unittest import mock
 
 from judgebench import baselines, calendar_task, datasets, followup_report, langid, personal_data, report
 from judgebench.common import read_jsonl
@@ -139,7 +142,7 @@ class PassBarTests(unittest.TestCase):
         self.assertFalse(self.verdict(entry([True] * 59 + [False] * 41, [False] * 100))["rows"]["p"]["caught"])
         self.assertFalse(self.verdict(entry([True] * 100, [True] * 11 + [False] * 89))["rows"]["p"]["false_alarm"])
         self.assertTrue(self.verdict(entry([True] * 100, [True] * 10 + [False] * 90))["rows"]["p"]["false_alarm"])
-        self.assertFalse(self.verdict(entry([True] * 100, [False] * 100, pos_errors=3))["rows"]["p"]["no_answer"])
+        self.assertFalse(self.verdict(entry([True] * 100, [False] * 100, pos_errors=5))["rows"]["p"]["no_answer"])
 
     def test_not_measurable_for_many_errors_or_few_positives(self):
         self.assertEqual(self.verdict(entry([True] * 39, [False] * 100))["overall"], "not measurable")
@@ -172,6 +175,64 @@ class PassBarTests(unittest.TestCase):
         args = (80, 100, 1, 100, 5, 100, 50, 100, 0, 100)
         self.assertEqual(report.beating_conditions(*args), (True, True, True))
         self.assertEqual(report.beating_conditions(59, 100, 1, 100, 5, 100, 50, 100, 0, 100)[0], False)
+
+    def test_no_answer_rate_counts_the_whole_task(self):
+        # 4 no-answers, all on negatives: 4/100 rows fails; the positives alone (0 of 50) would pass
+        e = entry([True] * 50, [False] * 46, neg_noans=4)
+        self.assertEqual(e["run"], 100)
+        self.assertFalse(self.verdict(e)["rows"]["p"]["no_answer"])
+        self.assertFalse(self.verdict(e)["rows"][followup_report.ALL_POSITIVES]["no_answer"])
+        ok = entry([True] * 50, [False] * 48, neg_noans=2)  # 2/100 sits on the limit
+        self.assertTrue(self.verdict(ok)["rows"]["p"]["no_answer"])
+        self.assertIn("whole task", followup_report.markdown(self.summary({"j": {**e, "pass_bar": self.verdict(e)}})))
+
+    def test_no_answers_on_positives_are_diluted_by_the_negatives(self):
+        pi, pr = rows("p", 1, ["YES"] * 97 + [None] * 3)
+        ni, nr = rows("n", 0, ["NO"] * 100)
+        lax = {**followup_report.score(pi + ni, pr | nr), "median_s": None}
+        self.assertTrue(self.verdict(lax)["rows"]["p"]["no_answer"])  # 3/200 = 1.5%; on the positives alone 3/100 would fail
+
+    def test_calendar_think_shape_four_negative_no_answers_in_240_rows(self):
+        self.assertTrue(self.verdict(entry([True] * 120, [False] * 116, neg_noans=4))["rows"]["p"]["no_answer"])
+        self.assertFalse(self.verdict(entry([True] * 120, [False] * 115, neg_noans=5))["rows"]["p"]["no_answer"])
+
+    def test_no_llm_needed_when_the_baseline_is_as_good_as_every_judge(self):
+        perfect = entry([True] * 60, [False] * 60)
+        self.assertTrue(followup_report.no_llm_needed({"baseline": perfect, "j": perfect, "k": entry([True] * 59 + [False], [False] * 60)}))  # a tie counts
+        self.assertFalse(followup_report.no_llm_needed({"baseline": entry([True] * 59 + [False], [False] * 60), "j": perfect}))  # a judge catches more
+        self.assertFalse(followup_report.no_llm_needed({"baseline": entry([True] * 60, [True] + [False] * 59), "j": perfect}))  # a judge has fewer false alarms
+        self.assertFalse(followup_report.no_llm_needed({"baseline": perfect}))  # no judge to compare
+        self.assertFalse(followup_report.no_llm_needed({"j": perfect}))  # no baseline
+        self.assertTrue(followup_report.no_llm_needed({"baseline": perfect, "fasttext": entry([True] * 10 + [False] * 50, [False] * 60), "j": perfect}))  # fasttext is a baseline, not a judge
+        md = followup_report.markdown({"tasks": {"t": {"judges": {"baseline": perfect, "j": perfect}, "no_llm_needed": True}}, "appended": {}})
+        self.assertIn("No LLM needed", md)
+
+    def test_every_rate_in_the_markdown_carries_its_interval(self):
+        md = followup_report.markdown(self.summary({"baseline": self.base, "j": entry([True] * 3 + [False], [False] * 4)}))
+        self.assertNotRegex(md, r"\d+/\d+ = \d+%(?! \[)")
+
+    def test_stored_environment_is_reused_only_for_the_same_results(self):
+        stored = {"environment": {"python": "x"}, "results_digest": "d1"}
+        with mock.patch.object(followup_report, "results_digest", return_value="d1"):
+            self.assertEqual(followup_report.reusable_environment(stored), {"python": "x"})
+        with mock.patch.object(followup_report, "results_digest", return_value="d2"):
+            with self.assertRaises(SystemExit) as cm:
+                followup_report.reusable_environment(stored)
+        self.assertIn("--live-environment", str(cm.exception))
+        with self.assertRaises(SystemExit):  # a summary written before the digest existed
+            followup_report.reusable_environment({"environment": {}})
+
+    def test_digest_changes_with_any_results_file_even_one_without_measured_at(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(followup_report, "RESULTS", pathlib.Path(d)):
+            (pathlib.Path(d) / "baseline__langid.jsonl").write_text('{"id": "a"}\n')
+            before = followup_report.results_digest()
+            self.assertEqual(before, followup_report.results_digest())
+            (pathlib.Path(d) / "baseline__langid.jsonl").write_text('{"id": "b"}\n')
+            self.assertNotEqual(before, followup_report.results_digest())
+
+    def test_committed_environment_matches_the_committed_results(self):
+        stored = json.loads((followup_report.RESULTS / "followup_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(followup_report.reusable_environment(stored), stored["environment"])
 
     def test_baseline_carries_no_verdict_and_markdown_lists_the_rest(self):
         summary = self.summary({"baseline": self.base, "j": {**entry([True] * 100, [False] * 100), "pass_bar": self.verdict(entry([True] * 100, [False] * 100))}})
