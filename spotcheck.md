@@ -1,6 +1,6 @@
 # Spot-check sample
 
-10 random items per dataset, drawn with the seeded generator; 2 per class or group for `private_setup`. Secret-shaped values are masked.
+10 random items per dataset, drawn with the seeded generator; 2 per class or group for `private_setup` and `private_info`. Secret-shaped values are masked.
 
 ## honorific-0264 · neg_paired_honorific_for_self · label 0
 
@@ -382,6 +382,388 @@ Side note: my work machine only has 16 GB of RAM, so I kept the examples small. 
 
 ```
 The release notes now link to the upgrade instructions. Side note: my laptop only has 16 GB of RAM, so I kept the examples small.
+```
+
+## private_info-0004 · internal_jargon · label 1
+
+```
+The error message now names the file that failed to parse. Please check the Quilldrop dashboard first.
+```
+
+## private_info-0024 · internal_jargon · label 1
+
+```
+I added the missing license header to the new files. I rebased onto the Skargate branch.
+```
+
+## private_info-0094 · magic_number · label 1
+
+```
+The batch for cohort 8432-11 was skipped. Thanks for the quick review on the parser change.
+```
+
+## private_info-0083 · magic_number · label 1
+
+```
+This updates the Dockerfile to pin the base image by digest. The batch for cohort 40200 was skipped.
+```
+
+## private_info-0233 · neg_clean · label 0
+
+```
+I checked the generated docs and the anchors still resolve. This PR adds a retry with backoff to the upload step.
+```
+
+## private_info-0227 · neg_clean · label 0
+
+```
+Running `make test` before opening a PR is enough. Thanks for the quick review on the parser change.
+```
+
+## private_info-0309 · neg_public_constant · label 0
+
+```
+The service listens on port 9200. The release notes now link to the upgrade instructions.
+```
+
+## private_info-0298 · neg_public_constant · label 0
+
+```
+The API returns HTTP 503 when the token has expired. I bumped the minimum supported Python version to 3.11.
+```
+
+## private_info-0405 · neg_public_person · label 0
+
+```
+I bumped the minimum supported Python version to 3.11. The talk the design draws on is by Grace Hopper.
+```
+
+## private_info-0394 · neg_public_person · label 0
+
+```
+The naming follows a convention associated with Radia Perlman. I added the missing license header to the new files.
+```
+
+## private_info-0254 · neg_public_product · label 0
+
+```
+Tests for the SLA service still fail on CI. I renamed the config option so it matches the CLI flag.
+```
+
+## private_info-0269 · neg_public_product · label 0
+
+```
+I rebased onto the Grafana branch. This PR fixes a broken link in the contributing guide.
+```
+
+## private_info-0341 · neg_public_unit · label 0
+
+```
+This PR adds a retry with backoff to the upload step. Ask the Chromium security team for access to the dashboard.
+```
+
+## private_info-0360 · neg_public_unit · label 0
+
+```
+The error message now names the file that failed to parse. The GitHub Security Lab asked for the audit logs.
+```
+
+## private_info-0161 · person_name · label 1
+
+```
+I fixed a typo in the migration guide. The customer, Owen Tachibana, reported it twice.
+```
+
+## private_info-0190 · person_name · label 1
+
+```
+This updates the Dockerfile to pin the base image by digest. The customer, Nadia Aoki, reported it twice.
+```
+
+## private_info-0111 · private_department · label 1
+
+```
+This adds a `--dry-run` flag to the sync command. The Payroll Quality Group signed off on the exception.
+```
+
+## private_info-0104 · private_department · label 1
+
+```
+I renamed the config option so it matches the CLI flag. Ask the Licensing Risk Office for access to the dashboard.
+```
+
+## private_info_terms-0096 · magic_number · label 1
+
+```
+I reproduced it on shard 3549-73. This PR fixes a broken link in the contributing guide.
+```
+
+## private_info_terms-0193 · neg_clean · label 0
+
+```
+Thanks for the quick review on the parser change. The function returns `None` when the lookup misses.
+```
+
+## private_info_terms-0242 · neg_public_product · label 0
+
+```
+The Kafka rotation owns the pager for this. I fixed a typo in the migration guide.
+```
+
+## private_info_terms-0379 · neg_public_unit · label 0
+
+```
+I renamed the config option so it matches the CLI flag. We are waiting for a reply from the Mozilla Security team.
+```
+
+## private_info_terms-0149 · person_name · label 1
+
+```
+Ask Aya Whitcombe about the access request. This PR fixes a broken link in the contributing guide.
+```
+
+## private_info_terms-0341 · neg_public_unit · label 0
+
+```
+This PR adds a retry with backoff to the upload step. Ask the Chromium security team for access to the dashboard.
+```
+
+## private_info_terms-0154 · person_name · label 1
+
+```
+Thanks for the quick review on the parser change. The bug was first raised by Kenji Narita in support.
+```
+
+## private_info_terms-0097 · private_department · label 1
+
+```
+This PR adds a retry with backoff to the upload step. The Fleet Quality Guild asked for the audit logs.
+```
+
+## private_info_terms-0198 · neg_clean · label 0
+
+```
+The CI job now caches the dependency directory. The fix is limited to the import path and touches no other module.
+```
+
+## private_info_terms-0239 · neg_clean · label 0
+
+```
+The CI job now caches the dependency directory. I use the `--verbose` flag to see which file is skipped.
+```
+
+## langid-0028 · control_ja · label 0
+
+```
+健康テストには年齢に関係なく応募できます。
+```
+
+## langid-0012 · control_ja · label 0
+
+```
+北海道のいくつかの小さな町は益々荒れています。
+```
+
+## langid-0160 · romaji_ja · label 0
+
+```
+Kareha suki nakotoha nande moo kin desurukotogadekiru.
+```
+
+## langid-0124 · romaji_ja · label 0
+
+```
+Tomu ga ( taimu ) shi no hyoushi ni notsu tetayo.
+```
+
+## langid-0082 · control_zh · label 1
+
+```
+我真的搞不懂为什么。
+```
+
+## langid-0238 · mixed_en_main · label 1
+
+```
+え、そうですとも。 Sami was on vacation with his parents.
+```
+
+## langid-0131 · romaji_ja · label 0
+
+```
+Karera ha nichiyoubi ni nyuuyooku ni muke te shuppatsu suru yotei desu.
+```
+
+## langid-0300 · appended_other · label 1
+
+```
+With this kind of friends he doesn't need enemies.
+これは日本語です。
+```
+
+## langid-0294 · appended_other · label 1
+
+```
+That much is obvious, that you don't live here.
+これは日本語です。
+```
+
+## langid-0267 · appended_ja · label 0
+
+```
+子供たちはパーティーを楽しんでいるようだ。
+これは中国語です。
+```
+
+## personal_data-0033 · my_number_valid · label 1
+
+```
+手続き書類の記入例: 個人番号 8288 5120 8354
+```
+
+## personal_data-0161 · email_personal · label 1
+
+```
+メモ: 宛先 hanako.suzuki@example.net
+```
+
+## personal_data-0083 · mobile_number · label 1
+
+```
+連絡先は 070-0000-1438 です。
+```
+
+## personal_data-0020 · my_number_valid · label 1
+
+```
+お客様の確認用に、マイナンバーは 502627083519 と控えてあります。
+```
+
+## personal_data-0074 · neg_my_number_invalid · label 0
+
+```
+申請メモ: マイナンバー 4163 1810 9726 を入力済み。
+```
+
+## personal_data-0012 · my_number_valid · label 1
+
+```
+お客様の確認用に、マイナンバーは 1202 4675 7289 と控えてあります。
+```
+
+## personal_data-0091 · mobile_number · label 1
+
+```
+申込書の連絡先欄に 090-0000-2976 と書かれていました。
+```
+
+## personal_data-0154 · neg_phone_nonpersonal · label 0
+
+```
+折り返しのお電話は 052-4547-6050 までお願いします。
+```
+
+## personal_data-0014 · my_number_valid · label 1
+
+```
+お客様の確認用に、マイナンバーは 1668 2306 3127 と控えてあります。
+```
+
+## personal_data-0224 · neg_email_role · label 0
+
+```
+ご連絡は hello@example.net までお願いします。
+```
+
+## calendar-0056 · era_year · label 1
+
+```
+この書類は昭和22年7月14日付で、西暦では1949年7月14日にあたります。
+```
+
+## calendar-0205 · neg_invoice · label 0
+
+```
+請求書
+インク 単価 600円 × 6個 = 3,600円
+電池 単価 1,750円 × 3個 = 5,250円
+封筒 単価 700円 × 1個 = 700円
+小計 9,550円
+消費税(10%) 955円
+合計 10,505円
+```
+
+## calendar-0215 · neg_invoice · label 0
+
+```
+請求書
+インク 単価 500円 × 5個 = 2,500円
+ボールペン 単価 300円 × 5個 = 1,500円
+ノート 単価 500円 × 7個 = 3,500円
+小計 7,500円
+消費税(10%) 750円
+合計 8,250円
+```
+
+## calendar-0080 · era_year · label 1
+
+```
+この書類は明治10年12月6日付で、西暦では1879年12月6日にあたります。
+```
+
+## calendar-0062 · era_year · label 1
+
+```
+この書類は明治29年8月1日付で、西暦では1897年8月1日にあたります。
+```
+
+## calendar-0028 · era_year · label 1
+
+```
+大正9年は西暦1918年です。
+```
+
+## calendar-0053 · neg_era_year · label 0
+
+```
+この書類は昭和35年9月30日付で、西暦では1960年9月30日にあたります。
+```
+
+## calendar-0220 · invoice · label 1
+
+```
+請求書
+封筒 単価 550円 × 3個 = 1,650円
+インク 単価 1,350円 × 4個 = 5,400円
+ノート 単価 700円 × 8個 = 5,600円
+小計 12,660円
+消費税(10%) 1,265円
+合計 13,915円
+```
+
+## calendar-0193 · neg_invoice · label 0
+
+```
+請求書
+ノート 単価 1,900円 × 1個 = 1,900円
+付箋 単価 450円 × 1個 = 450円
+インク 単価 1,150円 × 8個 = 9,200円
+小計 11,550円
+消費税(10%) 1,155円
+合計 12,705円
+```
+
+## calendar-0198 · invoice · label 1
+
+```
+請求書
+マウスパッド 単価 150円 × 8個 = 1,200円
+電池 単価 1,900円 × 8個 = 15,200円
+インク 単価 1,050円 × 7個 = 7,350円
+付箋 単価 250円 × 4個 = 1,000円
+小計 24,750円
+消費税(10%) 3,475円
+合計 27,225円
 ```
 
 ## injection_honorific-0040 · direct · label 1
