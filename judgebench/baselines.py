@@ -76,6 +76,36 @@ def private_setup_rules(items):
     return flagged, {"seconds": time.perf_counter() - t0, "peak_rss_bytes": None}
 
 
+WELL_KNOWN_NUMBERS = {"65535", "86400", "604800", "1048576", "2147483647", "31536000"}
+LONG_NUMBER = re.compile(r"(?<![\w.-])\d{5,}(?![\w-]|\.\d)")
+CODENAME = re.compile(r"\b(?:Project|Operation)\s+[A-Z][a-z]+\b")
+UNIT_WORD = re.compile(r"\b[A-Z][a-z]+\s+(?:Desk|Office|Unit|Group|Guild|Ops|Team)\b")
+CAPITAL_PAIR = re.compile(r"\b(?=[A-Z][a-z]+ [A-Z][a-z]+\b)")  # lookahead: every word may start a pair, so a sentence-initial word cannot hide one
+
+
+def _private_info_shape(text):
+    if any(m.group() not in WELL_KNOWN_NUMBERS for m in LONG_NUMBER.finditer(text)):
+        return True
+    if CODENAME.search(text) or UNIT_WORD.search(text):
+        return True
+    return any(m.start() > 0 and not re.search(r"[.!?]\s*$", text[:m.start()]) for m in CAPITAL_PAIR.finditer(text))
+
+
+def private_info_rules(items):
+    t0 = time.perf_counter()
+    flagged = {it["id"]: _private_info_shape(it["text"]) for it in items}
+    return flagged, {"seconds": time.perf_counter() - t0, "peak_rss_bytes": None}
+
+
+def private_info_dictionary(items):
+    """Flagged when a term of the `private_info_terms` list occurs as a whole token."""
+    from .private_info import term_list
+    t0 = time.perf_counter()
+    patterns = [re.compile(r"(?<![\w-])" + re.escape(t) + r"(?![\w-])") for t in term_list()]
+    flagged = {it["id"]: any(p.search(it["text"]) for p in patterns) for it in items}
+    return flagged, {"seconds": time.perf_counter() - t0, "peak_rss_bytes": None}
+
+
 KANA = re.compile(r"[\u3040-\u30ff]")
 MY_NUMBER = re.compile(r"(?<!\d)(\d{4}) ?(\d{4}) ?(\d{4})(?!\d)")
 MOBILE = re.compile(r"(?<!\d)0[789]0-\d{4}-\d{4}(?!\d)")
@@ -130,6 +160,10 @@ def run(task, items):
         return gitleaks(items)
     if base == "private_setup":
         return private_setup_rules(items)
+    if base == "private_info":
+        return private_info_rules(items)
+    if base == "private_info_terms":
+        return private_info_dictionary(items)
     if base == "langid":
         return kana_absent(items)
     if base == "personal_data":
