@@ -5,7 +5,7 @@ from . import datasets
 from .common import ROOT, rng
 
 SAMPLE = 10
-PER_CLASS_TASKS = {"private_setup": 2}
+PER_CLASS_TASKS = {"private_setup": 2, "private_info": 2}
 SECRET_SHAPED = re.compile(r"[A-Za-z0-9_\-]{20,}")
 
 
@@ -25,7 +25,7 @@ def _sample(task, items):
 
 
 def main():
-    out = ["# Spot-check sample", "", f"{SAMPLE} random items per dataset, drawn with the seeded generator; {PER_CLASS_TASKS['private_setup']} per class or group for `private_setup`. Secret-shaped values are masked.", ""]
+    out = ["# Spot-check sample", "", f"{SAMPLE} random items per dataset, drawn with the seeded generator; {PER_CLASS_TASKS['private_setup']} per class or group for `private_setup` and `private_info`. Secret-shaped values are masked.", ""]
     for task in datasets.TASKS:
         items = datasets.load(task)
         for it in _sample(task, items):

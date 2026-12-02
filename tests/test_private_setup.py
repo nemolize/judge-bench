@@ -184,7 +184,8 @@ class JudgeRunTests(unittest.TestCase):
     def test_probe_tasks_follow_the_tasks_asked(self):
         self.assertEqual(run.probe_tasks(["private_setup"]), ["private_setup"])
         self.assertEqual(run.probe_tasks(["honorific", "aitext"]), ["honorific"])
-        self.assertEqual(run.probe_tasks([]), ["honorific", "private_setup"])
+        self.assertEqual(run.probe_tasks([]), ["honorific", "private_setup", "private_info"])
+        self.assertEqual(run.probe_tasks(["private_info"]), ["private_info"])
         self.assertEqual(run.probe_tasks(["secrets"]), [])
 
     def test_a_run_without_honorific_keeps_the_stored_loaded_size(self):
