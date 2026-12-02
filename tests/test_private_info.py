@@ -74,6 +74,10 @@ class PrivateInfoDatasetTests(unittest.TestCase):
             if it["label"] == 1 and it["cls"] != "magic_number":
                 self.assertNotIn(it["meta"]["term"].lower(), public)
 
+    def test_no_positive_carries_a_coined_term_known_to_be_public(self):
+        terms = {it["meta"]["term"] for it in self.items if it["label"] == 1}
+        self.assertEqual(terms & private_info.REAL_TERMS, set())
+
     def test_decoys_name_the_public_term_they_carry(self):
         for it in self.items:
             if it["meta"]["source_kind"].startswith("public_"):

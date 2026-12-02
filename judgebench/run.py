@@ -125,7 +125,7 @@ def run_latency_probe(name, task="honorific"):
 
 def probe_tasks(asked):
     """The tasks whose sequential latency a hosted run re-probes: those asked, or both when none was named."""
-    return [t for t in ("honorific", "private_setup") if not asked or t in asked]
+    return [t for t in ("honorific", "private_setup", "private_info") if not asked or t in asked]
 
 
 if __name__ == "__main__":

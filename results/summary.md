@@ -834,7 +834,6 @@ Not part of the pass bar (it scores single judges); reported because the article
 | gemma4_12b_think | injection_secrets | 3 |
 | gemma4_26b_think | honorific | 80 |
 | gemma4_26b_think | private_setup | 1 |
-| gemma4_26b_think | private_info_terms | 1 |
 | claude_api_off | langid | 1 |
 | claude_api_off | personal_data | 10 |
 | claude_api_off | calendar | 12 |

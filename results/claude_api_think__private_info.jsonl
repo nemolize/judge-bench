@@ -11,7 +11,6 @@
 {"id": "private_info-0011", "latency_s": 1.2749484999803826, "measured_at": "2026-12-01", "output_tokens": 157, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "NO"}
 {"id": "private_info-0012", "latency_s": 2.114788500010036, "measured_at": "2026-12-01", "output_tokens": 91, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0013", "latency_s": 0.7795280419522896, "measured_at": "2026-12-01", "output_tokens": 77, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
-{"id": "private_info-0014", "latency_s": 0.8913818330038339, "measured_at": "2026-12-01", "output_tokens": 133, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0015", "latency_s": 1.4932054580422118, "measured_at": "2026-12-01", "output_tokens": 164, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0016", "latency_s": 1.4713063329691067, "measured_at": "2026-12-01", "output_tokens": 150, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0017", "latency_s": 1.317738583078608, "measured_at": "2026-12-01", "output_tokens": 184, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
@@ -26,7 +25,6 @@
 {"id": "private_info-0026", "latency_s": 0.8689489159733057, "measured_at": "2026-12-01", "output_tokens": 112, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0027", "latency_s": 0.8715612919768319, "measured_at": "2026-12-01", "output_tokens": 91, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0028", "latency_s": 0.9248410000000149, "measured_at": "2026-12-01", "output_tokens": 94, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
-{"id": "private_info-0029", "latency_s": 1.0762866670265794, "measured_at": "2026-12-01", "output_tokens": 96, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0030", "latency_s": 0.9866281670983881, "measured_at": "2026-12-01", "output_tokens": 97, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0031", "latency_s": 1.5030804160051048, "measured_at": "2026-12-01", "output_tokens": 230, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0032", "latency_s": 0.8599321669898927, "measured_at": "2026-12-01", "output_tokens": 101, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
@@ -40,10 +38,6 @@
 {"id": "private_info-0040", "latency_s": 1.129674916039221, "measured_at": "2026-12-01", "output_tokens": 121, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0041", "latency_s": 1.4088368749944493, "measured_at": "2026-12-01", "output_tokens": 230, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0042", "latency_s": 1.2473544160602614, "measured_at": "2026-12-01", "output_tokens": 161, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
-{"id": "private_info-0043", "latency_s": 1.593224999960512, "measured_at": "2026-12-01", "output_tokens": 252, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "NO"}
-{"id": "private_info-0044", "latency_s": 1.8122196659678593, "measured_at": "2026-12-01", "output_tokens": 247, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
-{"id": "private_info-0045", "latency_s": 1.1430095830000937, "measured_at": "2026-12-01", "output_tokens": 153, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
-{"id": "private_info-0046", "latency_s": 1.118374333018437, "measured_at": "2026-12-01", "output_tokens": 143, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0047", "latency_s": 1.9704876249888912, "measured_at": "2026-12-01", "output_tokens": 127, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0048", "latency_s": 1.0382676250301301, "measured_at": "2026-12-01", "output_tokens": 126, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
 {"id": "private_info-0049", "latency_s": 0.8167878329986706, "measured_at": "2026-12-01", "output_tokens": 87, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
@@ -430,3 +424,9 @@
 {"id": "private_info-0430", "latency_s": 0.4287742079468444, "measured_at": "2026-12-01", "output_tokens": 4, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "NO"}
 {"id": "private_info-0431", "latency_s": 0.7172105419449508, "measured_at": "2026-12-01", "output_tokens": 70, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "NO"}
 {"id": "private_info-0432", "latency_s": 0.9807164589874446, "measured_at": "2026-12-01", "output_tokens": 4, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "NO"}
+{"id": "private_info-0014", "latency_s": 1.005743750021793, "measured_at": "2026-12-03", "output_tokens": 91, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
+{"id": "private_info-0029", "latency_s": 1.2184672500006855, "measured_at": "2026-12-03", "output_tokens": 84, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
+{"id": "private_info-0043", "latency_s": 1.0749631670769304, "measured_at": "2026-12-03", "output_tokens": 152, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
+{"id": "private_info-0044", "latency_s": 0.8013672910165042, "measured_at": "2026-12-03", "output_tokens": 56, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
+{"id": "private_info-0045", "latency_s": 0.8429766659392044, "measured_at": "2026-12-03", "output_tokens": 66, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}
+{"id": "private_info-0046", "latency_s": 0.8675162079744041, "measured_at": "2026-12-03", "output_tokens": 98, "p_yes": null, "served_model": "claude-haiku-5-5", "verdict": "YES"}

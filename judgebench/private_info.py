@@ -28,6 +28,7 @@ PUBLIC_FIGURES = [
     "Barbara Liskov", "Edsger Dijkstra", "Tim Berners-Lee", "Katherine Johnson", "Ken Thompson", "Brian Kernighan", "Leslie Lamport",
     "Yukihiro Matsumoto", "Rich Hickey", "Rob Pike", "Radia Perlman", "Vint Cerf", "Anders Hejlsberg", "James Gosling", "Fei-Fei Li", "Shafi Goldwasser",
 ]
+REAL_TERMS = {"SHM", "VFS", "BPS", "SLR", "Fenwick", "Dunlin"}  # coined terms that turned out to be real public terms
 PUBLIC_NUMBERS = {
     "The service listens on port {t}.": [8080, 443, 5432, 3306, 6379, 27017, 9200, 8443, 3000, 5000],
     "The cache entry lives for {t} seconds.": [86400, 3600, 604800, 300, 900],
@@ -89,6 +90,13 @@ def _terms(r):
     names = _unique(lambda: r.choice(ONSETS) + r.choice(ENDINGS), 40, public)
     acronyms = _unique(lambda: "".join(r.choice(ACRONYM_LETTERS) for _ in range(3)), 8, {t for t in PUBLIC_JARGON})
     figures = set(PUBLIC_FIGURES)
+    spare = rng("private_info-replace")
+    taken = set(names) | set(acronyms) | REAL_TERMS | public
+    for pool, make in ((names, lambda: spare.choice(ONSETS) + spare.choice(ENDINGS)), (acronyms, lambda: "".join(spare.choice(ACRONYM_LETTERS) for _ in range(3)))):
+        for k, term in enumerate(pool):
+            if term in REAL_TERMS:
+                pool[k] = _unique(make, 1, taken)[0]
+                taken.add(pool[k])
     return {
         "internal_jargon": names + acronyms,
         "magic_number": _unique(lambda: _number(r), PER_GROUP, WELL_KNOWN),

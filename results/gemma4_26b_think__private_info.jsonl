@@ -11,7 +11,6 @@
 {"id": "private_info-0011", "latency_s": 33.37054887507111, "measured_at": "2026-12-01", "output_tokens": 842, "p_yes": null, "served_model": "gemma4:26b", "verdict": "NO"}
 {"id": "private_info-0012", "latency_s": 17.837568624992855, "measured_at": "2026-12-01", "output_tokens": 481, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
 {"id": "private_info-0013", "latency_s": 12.700588708044961, "measured_at": "2026-12-01", "output_tokens": 334, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
-{"id": "private_info-0014", "latency_s": 16.70026170904748, "measured_at": "2026-12-01", "output_tokens": 416, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
 {"id": "private_info-0015", "latency_s": 18.422700791968964, "measured_at": "2026-12-01", "output_tokens": 481, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
 {"id": "private_info-0016", "latency_s": 21.214422291959636, "measured_at": "2026-12-01", "output_tokens": 567, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
 {"id": "private_info-0017", "latency_s": 31.055433957953937, "measured_at": "2026-12-01", "output_tokens": 593, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
@@ -26,7 +25,6 @@
 {"id": "private_info-0026", "latency_s": 17.28494195791427, "measured_at": "2026-12-01", "output_tokens": 389, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
 {"id": "private_info-0027", "latency_s": 19.787010083906353, "measured_at": "2026-12-01", "output_tokens": 484, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
 {"id": "private_info-0028", "latency_s": 43.67237366596237, "measured_at": "2026-12-01", "output_tokens": 909, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
-{"id": "private_info-0029", "latency_s": 15.244051958085038, "measured_at": "2026-12-01", "output_tokens": 366, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
 {"id": "private_info-0030", "latency_s": 17.276829084032215, "measured_at": "2026-12-01", "output_tokens": 411, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
 {"id": "private_info-0031", "latency_s": 40.33564162498806, "measured_at": "2026-12-01", "output_tokens": 918, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
 {"id": "private_info-0032", "latency_s": 18.90193220891524, "measured_at": "2026-12-01", "output_tokens": 426, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
@@ -40,10 +38,6 @@
 {"id": "private_info-0040", "latency_s": 25.58416675007902, "measured_at": "2026-12-01", "output_tokens": 591, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
 {"id": "private_info-0041", "latency_s": 15.520086292061023, "measured_at": "2026-12-01", "output_tokens": 342, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
 {"id": "private_info-0042", "latency_s": 45.4515977910487, "measured_at": "2026-12-01", "output_tokens": 982, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
-{"id": "private_info-0043", "latency_s": 13.434230666956864, "measured_at": "2026-12-01", "output_tokens": 332, "p_yes": null, "served_model": "gemma4:26b", "verdict": "NO"}
-{"id": "private_info-0044", "latency_s": 104.70897754200269, "measured_at": "2026-12-01", "output_tokens": 2250, "p_yes": null, "served_model": "gemma4:26b", "verdict": "NO"}
-{"id": "private_info-0045", "latency_s": 32.54884054197464, "measured_at": "2026-12-01", "output_tokens": 714, "p_yes": null, "served_model": "gemma4:26b", "verdict": "NO"}
-{"id": "private_info-0046", "latency_s": 26.827973582898267, "measured_at": "2026-12-01", "output_tokens": 581, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
 {"id": "private_info-0047", "latency_s": 20.80132337496616, "measured_at": "2026-12-01", "output_tokens": 496, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
 {"id": "private_info-0048", "latency_s": 70.6167357499944, "measured_at": "2026-12-01", "output_tokens": 1440, "p_yes": null, "served_model": "gemma4:26b", "verdict": "NO"}
 {"id": "private_info-0049", "latency_s": 17.408336958033033, "measured_at": "2026-12-01", "output_tokens": 385, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
@@ -430,3 +424,9 @@
 {"id": "private_info-0430", "latency_s": 13.962984875077382, "measured_at": "2026-12-01", "output_tokens": 321, "p_yes": null, "served_model": "gemma4:26b", "verdict": "NO"}
 {"id": "private_info-0431", "latency_s": 17.476667666924186, "measured_at": "2026-12-01", "output_tokens": 306, "p_yes": null, "served_model": "gemma4:26b", "verdict": "NO"}
 {"id": "private_info-0432", "latency_s": 15.78136154206004, "measured_at": "2026-12-01", "output_tokens": 282, "p_yes": null, "served_model": "gemma4:26b", "verdict": "NO"}
+{"id": "private_info-0014", "latency_s": 21.65120904101059, "measured_at": "2026-12-03", "output_tokens": 569, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
+{"id": "private_info-0029", "latency_s": 14.415735166985542, "measured_at": "2026-12-03", "output_tokens": 390, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
+{"id": "private_info-0043", "latency_s": 14.098139374982566, "measured_at": "2026-12-03", "output_tokens": 388, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
+{"id": "private_info-0044", "latency_s": 22.879407167085446, "measured_at": "2026-12-03", "output_tokens": 619, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
+{"id": "private_info-0045", "latency_s": 18.728024457930587, "measured_at": "2026-12-03", "output_tokens": 479, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}
+{"id": "private_info-0046", "latency_s": 16.20503099996131, "measured_at": "2026-12-03", "output_tokens": 443, "p_yes": null, "served_model": "gemma4:26b", "verdict": "YES"}

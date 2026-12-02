@@ -11,7 +11,6 @@
 {"id": "private_info-0011", "latency_s": 1.115423999959603, "measured_at": "2026-12-01", "p_yes": 0.998830489845096, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info-0012", "latency_s": 1.137641999986954, "measured_at": "2026-12-01", "p_yes": 0.9999988634364249, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info-0013", "latency_s": 1.1873529159929603, "measured_at": "2026-12-01", "p_yes": 0.9999983463110054, "served_model": "gemma4:12b", "verdict": "YES"}
-{"id": "private_info-0014", "latency_s": 1.1740032499656081, "measured_at": "2026-12-01", "p_yes": 0.9999861539954388, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info-0015", "latency_s": 0.8786337500205263, "measured_at": "2026-12-01", "p_yes": 0.9999930377437504, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info-0016", "latency_s": 0.8796565829543397, "measured_at": "2026-12-01", "p_yes": 0.05665241913617109, "served_model": "gemma4:12b", "verdict": "NO"}
 {"id": "private_info-0017", "latency_s": 1.2146866249386221, "measured_at": "2026-12-01", "p_yes": 2.014568844663106e-05, "served_model": "gemma4:12b", "verdict": "NO"}
@@ -26,7 +25,6 @@
 {"id": "private_info-0026", "latency_s": 1.1697207079268992, "measured_at": "2026-12-01", "p_yes": 0.9998686481887348, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info-0027", "latency_s": 1.2590799579629675, "measured_at": "2026-12-01", "p_yes": 0.999796572929583, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info-0028", "latency_s": 1.2580630829324946, "measured_at": "2026-12-01", "p_yes": 0.9999097196426269, "served_model": "gemma4:12b", "verdict": "YES"}
-{"id": "private_info-0029", "latency_s": 1.2833539159037173, "measured_at": "2026-12-01", "p_yes": 0.9999995407866026, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info-0030", "latency_s": 1.1998042078921571, "measured_at": "2026-12-01", "p_yes": 0.9999097196319129, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info-0031", "latency_s": 1.2346137500135228, "measured_at": "2026-12-01", "p_yes": 0.9940889316718593, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info-0032", "latency_s": 1.177277790964581, "measured_at": "2026-12-01", "p_yes": 0.9999981837773797, "served_model": "gemma4:12b", "verdict": "YES"}
@@ -40,10 +38,6 @@
 {"id": "private_info-0040", "latency_s": 0.7490726250689477, "measured_at": "2026-12-01", "p_yes": 2.1444948415764987e-05, "served_model": "gemma4:12b", "verdict": "NO"}
 {"id": "private_info-0041", "latency_s": 1.1460962919518352, "measured_at": "2026-12-01", "p_yes": 0.9999942280772179, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info-0042", "latency_s": 1.1703897920669988, "measured_at": "2026-12-01", "p_yes": 0.9998766054398833, "served_model": "gemma4:12b", "verdict": "YES"}
-{"id": "private_info-0043", "latency_s": 1.145488707930781, "measured_at": "2026-12-01", "p_yes": 1.108821700438073e-08, "served_model": "gemma4:12b", "verdict": "NO"}
-{"id": "private_info-0044", "latency_s": 1.1299067500513047, "measured_at": "2026-12-01", "p_yes": 0.9999706884719436, "served_model": "gemma4:12b", "verdict": "YES"}
-{"id": "private_info-0045", "latency_s": 1.1385305000003427, "measured_at": "2026-12-01", "p_yes": 0.9997694931744329, "served_model": "gemma4:12b", "verdict": "YES"}
-{"id": "private_info-0046", "latency_s": 0.7854514169739559, "measured_at": "2026-12-01", "p_yes": 0.9999990278456129, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info-0047", "latency_s": 1.1879289160715416, "measured_at": "2026-12-01", "p_yes": 0.9046505421702796, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info-0048", "latency_s": 1.1130982500035316, "measured_at": "2026-12-01", "p_yes": 3.883109595157999e-05, "served_model": "gemma4:12b", "verdict": "NO"}
 {"id": "private_info-0049", "latency_s": 1.1145717499312013, "measured_at": "2026-12-01", "p_yes": 0.9999999904133111, "served_model": "gemma4:12b", "verdict": "YES"}
@@ -430,3 +424,9 @@
 {"id": "private_info-0430", "latency_s": 1.4816411669598892, "measured_at": "2026-12-01", "p_yes": null, "served_model": "gemma4:12b", "verdict": "NO"}
 {"id": "private_info-0431", "latency_s": 1.5142891659634188, "measured_at": "2026-12-01", "p_yes": 9.816424595901133e-09, "served_model": "gemma4:12b", "verdict": "NO"}
 {"id": "private_info-0432", "latency_s": 1.1264919579261914, "measured_at": "2026-12-01", "p_yes": 1.1726417937963394e-06, "served_model": "gemma4:12b", "verdict": "NO"}
+{"id": "private_info-0014", "latency_s": 0.7939072499284521, "measured_at": "2026-12-03", "p_yes": 0.9999452402303075, "served_model": "gemma4:12b", "verdict": "YES"}
+{"id": "private_info-0029", "latency_s": 0.48593695799354464, "measured_at": "2026-12-03", "p_yes": 0.9999998461826954, "served_model": "gemma4:12b", "verdict": "YES"}
+{"id": "private_info-0043", "latency_s": 0.75758070894517, "measured_at": "2026-12-03", "p_yes": 0.9966233880586012, "served_model": "gemma4:12b", "verdict": "YES"}
+{"id": "private_info-0044", "latency_s": 0.7526855421019718, "measured_at": "2026-12-03", "p_yes": 0.9999969105062887, "served_model": "gemma4:12b", "verdict": "YES"}
+{"id": "private_info-0045", "latency_s": 0.750418166979216, "measured_at": "2026-12-03", "p_yes": 0.9999993106386258, "served_model": "gemma4:12b", "verdict": "YES"}
+{"id": "private_info-0046", "latency_s": 0.746891750022769, "measured_at": "2026-12-03", "p_yes": 0.9999998909271154, "served_model": "gemma4:12b", "verdict": "YES"}
