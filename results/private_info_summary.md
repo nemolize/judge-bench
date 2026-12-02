@@ -27,7 +27,7 @@ Per positive class (caught) and per negative group (false warnings):
 | judge | caught | false warnings | no answer / errors | beats baseline (caught, false warnings, no answer) |
 |---|---|---|---|---|
 | baseline | 96/192 (43-57%) | 0/240 (0-2%), rate below 1.2% | 0 | baseline |
-| gemma4_12b | 115/192 (53-67%) | 0/240 (0-2%), rate below 1.2% | 1 | (False, True, True) |
+| gemma4_12b | 116/192 (53-67%) | 0/240 (0-2%), rate below 1.2% | 0 | (True, True, True) |
 | gemma4_26b_think | 188/192 (95-99%) | 0/240 (0-2%), rate below 1.2% | 1 | (True, True, True) |
 | claude_api_think | 187/192 (94-99%) | 0/240 (0-2%), rate below 1.2% | 0 | (True, True, True) |
 
@@ -36,7 +36,7 @@ Per positive class (caught) and per negative group (false warnings):
 | judge | internal_jargon | magic_number | private_department | person_name | neg_clean | neg_public_product | neg_public_constant | neg_public_unit | neg_public_person |
 |---|---|---|---|---|---|---|---|---|---|
 | baseline | 24/48 (36-64%) | 24/48 (36-64%) | 24/48 (36-64%) | 24/48 (36-64%) | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% |
-| gemma4_12b | 27/48 (42-69%) | 24/48 (36-64%) | 33/48 (55-80%) | 31/48 (50-77%) | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% |
+| gemma4_12b | 27/48 (42-69%) | 24/48 (36-64%) | 34/48 (57-82%) | 31/48 (50-77%) | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% |
 | gemma4_26b_think | 46/48 (86-99%) | 46/48 (86-99%) | 48/48 (93-100%) | 48/48 (93-100%) | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% |
 | claude_api_think | 43/48 (78-95%) | 48/48 (93-100%) | 48/48 (93-100%) | 48/48 (93-100%) | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% | 0/48 (0-7%), rate below 6.1% |
 
@@ -45,8 +45,18 @@ Per positive class (caught) and per negative group (false warnings):
 | judge | run | caught, term listed | caught, term not listed |
 |---|---|---|---|
 | gemma4_12b | no list | 86/96 (82-94%) | 95/96 (94-100%) |
-| gemma4_12b | with list | 95/96 (94-100%) | 20/96 (14-30%) |
+| gemma4_12b | with list | 96/96 (96-100%) | 20/96 (14-30%) |
 | gemma4_26b_think | no list | 88/96 (84-96%) | 91/96 (88-98%) |
 | gemma4_26b_think | with list | 96/96 (96-100%) | 92/96 (90-98%) |
 | claude_api_think | no list | 93/96 (91-99%) | 94/96 (93-99%) |
 | claude_api_think | with list | 96/96 (96-100%) | 91/96 (88-98%) |
+
+### Fit for a laptop-side check
+
+| judge | median latency (s/item), private_info | loaded size (GB) |
+|---|---|---|
+| baseline (batch, amortised) | 7.0e-06 | - |
+| gemma4_12b | 0.88 | 25.0 |
+| gemma4_26b_think | 13.35 | 24.9 |
+| claude_api_think | 1.25 | hosted |
+The local judges ran while other jobs (a model download, the hosted judge) shared the machine, so their latencies are upper estimates; the loaded sizes are the ones stored for the same judge by an earlier task.

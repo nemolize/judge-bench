@@ -825,7 +825,6 @@ Not part of the pass bar (it scores single judges); reported because the article
 
 | judge | task | no answer |
 |---|---|---|
-| gemma4_12b | private_info_terms | 1 |
 | gemma4_12b_think | honorific | 77 |
 | gemma4_12b_think | aitext | 85 |
 | gemma4_12b_think | style | 7 |

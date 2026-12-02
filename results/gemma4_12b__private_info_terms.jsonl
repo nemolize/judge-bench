@@ -129,7 +129,6 @@
 {"id": "private_info_terms-0129", "latency_s": 1.7286183329997584, "measured_at": "2026-12-01", "p_yes": 0.001501182168964365, "served_model": "gemma4:12b", "verdict": "NO"}
 {"id": "private_info_terms-0130", "latency_s": 11.837513625039719, "measured_at": "2026-12-01", "p_yes": 0.9579122704322899, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info_terms-0131", "latency_s": 1.302245125058107, "measured_at": "2026-12-01", "p_yes": 0.00023050663335906586, "served_model": "gemma4:12b", "verdict": "NO"}
-{"error": "HTTP Error 500: Internal Server Error", "id": "private_info_terms-0132", "latency_s": null, "p_yes": null, "verdict": null}
 {"id": "private_info_terms-0133", "latency_s": 16.165999333024956, "measured_at": "2026-12-01", "p_yes": 0.9999999939419275, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info_terms-0134", "latency_s": 0.90140125004109, "measured_at": "2026-12-01", "p_yes": 0.798186768138228, "served_model": "gemma4:12b", "verdict": "YES"}
 {"id": "private_info_terms-0135", "latency_s": 0.8645002089906484, "measured_at": "2026-12-01", "p_yes": 0.9999999965482147, "served_model": "gemma4:12b", "verdict": "YES"}
@@ -430,3 +429,4 @@
 {"id": "private_info_terms-0430", "latency_s": 1.0001966659910977, "measured_at": "2026-12-01", "p_yes": null, "served_model": "gemma4:12b", "verdict": "NO"}
 {"id": "private_info_terms-0431", "latency_s": 0.9883218340110034, "measured_at": "2026-12-01", "p_yes": null, "served_model": "gemma4:12b", "verdict": "NO"}
 {"id": "private_info_terms-0432", "latency_s": 0.8163544170092791, "measured_at": "2026-12-01", "p_yes": null, "served_model": "gemma4:12b", "verdict": "NO"}
+{"id": "private_info_terms-0132", "latency_s": 0.7132665000390261, "measured_at": "2026-12-02", "p_yes": 0.9999999765032986, "served_model": "gemma4:12b", "verdict": "YES"}
