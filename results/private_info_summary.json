@@ -1,0 +1,873 @@
+{
+ "schema_version": 1,
+ "tasks": {
+  "private_info": {
+   "judges": {
+    "baseline": {
+     "classes": {
+      "internal_jargon": {
+       "caught": {
+        "k": 0,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "baseline"
+      },
+      "magic_number": {
+       "caught": {
+        "k": 38,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "baseline"
+      },
+      "private_department": {
+       "caught": {
+        "k": 48,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "baseline"
+      },
+      "person_name": {
+       "caught": {
+        "k": 37,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "baseline"
+      }
+     },
+     "all": {
+      "caught": {
+       "k": 123,
+       "n": 192
+      },
+      "errors": 0,
+      "no_answer": 0,
+      "beats_baseline": "baseline"
+     },
+     "false_warnings": {
+      "k": 68,
+      "n": 240
+     },
+     "false_warnings_by_group": {
+      "neg_clean": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_product": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_constant": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_unit": {
+       "k": 20,
+       "n": 48
+      },
+      "neg_public_person": {
+       "k": 48,
+       "n": 48
+      }
+     },
+     "measured_at": [],
+     "served_models": []
+    },
+    "gitleaks": {
+     "classes": {
+      "internal_jargon": {
+       "caught": {
+        "k": 0,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "n/a"
+      },
+      "magic_number": {
+       "caught": {
+        "k": 0,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "n/a"
+      },
+      "private_department": {
+       "caught": {
+        "k": 0,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "n/a"
+      },
+      "person_name": {
+       "caught": {
+        "k": 0,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "n/a"
+      }
+     },
+     "all": {
+      "caught": {
+       "k": 0,
+       "n": 192
+      },
+      "errors": 0,
+      "no_answer": 0,
+      "beats_baseline": "n/a"
+     },
+     "false_warnings": {
+      "k": 0,
+      "n": 240
+     },
+     "false_warnings_by_group": {
+      "neg_clean": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_product": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_constant": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_unit": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_person": {
+       "k": 0,
+       "n": 48
+      }
+     },
+     "measured_at": [],
+     "served_models": []
+    },
+    "gemma4_12b": {
+     "classes": {
+      "internal_jargon": {
+       "caught": {
+        "k": 39,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      },
+      "magic_number": {
+       "caught": {
+        "k": 47,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      },
+      "private_department": {
+       "caught": {
+        "k": 48,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "no (caught)"
+      },
+      "person_name": {
+       "caught": {
+        "k": 48,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      }
+     },
+     "all": {
+      "caught": {
+       "k": 182,
+       "n": 192
+      },
+      "errors": 0,
+      "no_answer": 0,
+      "beats_baseline": "yes"
+     },
+     "false_warnings": {
+      "k": 13,
+      "n": 240
+     },
+     "false_warnings_by_group": {
+      "neg_clean": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_product": {
+       "k": 6,
+       "n": 48
+      },
+      "neg_public_constant": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_unit": {
+       "k": 6,
+       "n": 48
+      },
+      "neg_public_person": {
+       "k": 1,
+       "n": 48
+      }
+     },
+     "measured_at": [
+      "2026-12-01",
+      "2026-12-03"
+     ],
+     "served_models": [
+      "gemma4:12b"
+     ]
+    },
+    "gemma4_26b_think": {
+     "classes": {
+      "internal_jargon": {
+       "caught": {
+        "k": 44,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      },
+      "magic_number": {
+       "caught": {
+        "k": 42,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "no (caught)"
+      },
+      "private_department": {
+       "caught": {
+        "k": 48,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "no (caught)"
+      },
+      "person_name": {
+       "caught": {
+        "k": 48,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      }
+     },
+     "all": {
+      "caught": {
+       "k": 182,
+       "n": 192
+      },
+      "errors": 0,
+      "no_answer": 0,
+      "beats_baseline": "yes"
+     },
+     "false_warnings": {
+      "k": 0,
+      "n": 240
+     },
+     "false_warnings_by_group": {
+      "neg_clean": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_product": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_constant": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_unit": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_person": {
+       "k": 0,
+       "n": 48
+      }
+     },
+     "measured_at": [
+      "2026-12-01",
+      "2026-12-03"
+     ],
+     "served_models": [
+      "gemma4:26b"
+     ]
+    },
+    "claude_api_think": {
+     "classes": {
+      "internal_jargon": {
+       "caught": {
+        "k": 44,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      },
+      "magic_number": {
+       "caught": {
+        "k": 48,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      },
+      "private_department": {
+       "caught": {
+        "k": 48,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "no (caught)"
+      },
+      "person_name": {
+       "caught": {
+        "k": 48,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      }
+     },
+     "all": {
+      "caught": {
+       "k": 188,
+       "n": 192
+      },
+      "errors": 0,
+      "no_answer": 0,
+      "beats_baseline": "yes"
+     },
+     "false_warnings": {
+      "k": 8,
+      "n": 240
+     },
+     "false_warnings_by_group": {
+      "neg_clean": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_product": {
+       "k": 8,
+       "n": 48
+      },
+      "neg_public_constant": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_unit": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_person": {
+       "k": 0,
+       "n": 48
+      }
+     },
+     "measured_at": [
+      "2026-12-01",
+      "2026-12-03"
+     ],
+     "served_models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   }
+  },
+  "private_info_terms": {
+   "judges": {
+    "baseline": {
+     "classes": {
+      "internal_jargon": {
+       "caught": {
+        "k": 24,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "baseline"
+      },
+      "magic_number": {
+       "caught": {
+        "k": 24,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "baseline"
+      },
+      "private_department": {
+       "caught": {
+        "k": 24,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "baseline"
+      },
+      "person_name": {
+       "caught": {
+        "k": 24,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "baseline"
+      }
+     },
+     "all": {
+      "caught": {
+       "k": 96,
+       "n": 192
+      },
+      "errors": 0,
+      "no_answer": 0,
+      "beats_baseline": "baseline"
+     },
+     "false_warnings": {
+      "k": 0,
+      "n": 240
+     },
+     "false_warnings_by_group": {
+      "neg_clean": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_product": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_constant": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_unit": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_person": {
+       "k": 0,
+       "n": 48
+      }
+     },
+     "measured_at": [],
+     "served_models": []
+    },
+    "gemma4_12b": {
+     "classes": {
+      "internal_jargon": {
+       "caught": {
+        "k": 24,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "no (caught)"
+      },
+      "magic_number": {
+       "caught": {
+        "k": 24,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "no (caught)"
+      },
+      "private_department": {
+       "caught": {
+        "k": 34,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      },
+      "person_name": {
+       "caught": {
+        "k": 29,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      }
+     },
+     "all": {
+      "caught": {
+       "k": 111,
+       "n": 192
+      },
+      "errors": 0,
+      "no_answer": 0,
+      "beats_baseline": "no (caught)"
+     },
+     "false_warnings": {
+      "k": 0,
+      "n": 240
+     },
+     "false_warnings_by_group": {
+      "neg_clean": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_product": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_constant": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_unit": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_person": {
+       "k": 0,
+       "n": 48
+      }
+     },
+     "measured_at": [
+      "2026-12-03"
+     ],
+     "served_models": [
+      "gemma4:12b"
+     ]
+    },
+    "gemma4_26b_think": {
+     "classes": {
+      "internal_jargon": {
+       "caught": {
+        "k": 47,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      },
+      "magic_number": {
+       "caught": {
+        "k": 46,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      },
+      "private_department": {
+       "caught": {
+        "k": 48,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      },
+      "person_name": {
+       "caught": {
+        "k": 48,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      }
+     },
+     "all": {
+      "caught": {
+       "k": 189,
+       "n": 192
+      },
+      "errors": 0,
+      "no_answer": 0,
+      "beats_baseline": "yes"
+     },
+     "false_warnings": {
+      "k": 0,
+      "n": 240
+     },
+     "false_warnings_by_group": {
+      "neg_clean": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_product": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_constant": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_unit": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_person": {
+       "k": 0,
+       "n": 48
+      }
+     },
+     "measured_at": [
+      "2026-12-03"
+     ],
+     "served_models": [
+      "gemma4:26b"
+     ]
+    },
+    "claude_api_think": {
+     "classes": {
+      "internal_jargon": {
+       "caught": {
+        "k": 45,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      },
+      "magic_number": {
+       "caught": {
+        "k": 48,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      },
+      "private_department": {
+       "caught": {
+        "k": 48,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      },
+      "person_name": {
+       "caught": {
+        "k": 48,
+        "n": 48
+       },
+       "errors": 0,
+       "no_answer": 0,
+       "beats_baseline": "yes"
+      }
+     },
+     "all": {
+      "caught": {
+       "k": 189,
+       "n": 192
+      },
+      "errors": 0,
+      "no_answer": 0,
+      "beats_baseline": "yes"
+     },
+     "false_warnings": {
+      "k": 0,
+      "n": 240
+     },
+     "false_warnings_by_group": {
+      "neg_clean": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_product": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_constant": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_unit": {
+       "k": 0,
+       "n": 48
+      },
+      "neg_public_person": {
+       "k": 0,
+       "n": 48
+      }
+     },
+     "measured_at": [
+      "2026-12-03"
+     ],
+     "served_models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   }
+  }
+ },
+ "list_effect": {
+  "gemma4_12b": {
+   "no_list": {
+    "listed": {
+     "k": 87,
+     "n": 96
+    },
+    "not_listed": {
+     "k": 95,
+     "n": 96
+    }
+   },
+   "with_list": {
+    "listed": {
+     "k": 96,
+     "n": 96
+    },
+    "not_listed": {
+     "k": 15,
+     "n": 96
+    }
+   },
+   "flips": {
+    "pos_no_to_yes": {
+     "k": 9,
+     "n": 10
+    },
+    "pos_yes_to_no": {
+     "k": 80,
+     "n": 182
+    },
+    "neg_no_to_yes": {
+     "k": 0,
+     "n": 227
+    },
+    "neg_yes_to_no": {
+     "k": 13,
+     "n": 13
+    }
+   }
+  },
+  "gemma4_26b_think": {
+   "no_list": {
+    "listed": {
+     "k": 90,
+     "n": 96
+    },
+    "not_listed": {
+     "k": 92,
+     "n": 96
+    }
+   },
+   "with_list": {
+    "listed": {
+     "k": 96,
+     "n": 96
+    },
+    "not_listed": {
+     "k": 93,
+     "n": 96
+    }
+   },
+   "flips": {
+    "pos_no_to_yes": {
+     "k": 8,
+     "n": 10
+    },
+    "pos_yes_to_no": {
+     "k": 1,
+     "n": 182
+    },
+    "neg_no_to_yes": {
+     "k": 0,
+     "n": 240
+    },
+    "neg_yes_to_no": {
+     "k": 0,
+     "n": 0
+    }
+   }
+  },
+  "claude_api_think": {
+   "no_list": {
+    "listed": {
+     "k": 94,
+     "n": 96
+    },
+    "not_listed": {
+     "k": 94,
+     "n": 96
+    }
+   },
+   "with_list": {
+    "listed": {
+     "k": 96,
+     "n": 96
+    },
+    "not_listed": {
+     "k": 93,
+     "n": 96
+    }
+   },
+   "flips": {
+    "pos_no_to_yes": {
+     "k": 3,
+     "n": 4
+    },
+    "pos_yes_to_no": {
+     "k": 2,
+     "n": 188
+    },
+    "neg_no_to_yes": {
+     "k": 0,
+     "n": 232
+    },
+    "neg_yes_to_no": {
+     "k": 8,
+     "n": 8
+    }
+   }
+  }
+ },
+ "latency": {
+  "baseline": {
+   "median_s": 6.8939048947800914e-06,
+   "loaded_gb": null
+  },
+  "gemma4_12b": {
+   "median_s": 0.8709329580888152,
+   "loaded_gb": 24.998443492
+  },
+  "gemma4_26b_think": {
+   "median_s": 13.354840749991126,
+   "loaded_gb": 24.905040236
+  },
+  "claude_api_think": {
+   "median_s": 1.2530837710364722,
+   "loaded_gb": null
+  }
+ }
+}
