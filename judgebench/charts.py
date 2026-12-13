@@ -21,7 +21,7 @@ matplotlib.rcParams["font.family"] = ["Hiragino Sans", "Noto Sans CJK JP", "sans
 
 GROUPS = [
     [("baseline", "機械的判定")],
-    [("claude_api_think", "claude-haiku（thinking あり）"), ("claude_api_off", "claude-haiku（thinking なし）"),
+    [("claude_api_think", "claude-haiku-5-5（thinking あり）"), ("claude_api_off", "claude-haiku-5-5（thinking なし）"),
      ("gemini_3_8_flash", "gemini-3.8-flash（thinking: low）"),
      ("gemini_4_hydrogen", "gemini-4-hydrogen（thinking: low）")],
     [("gemma4_12b", "gemma4:12b"), ("gemma4_12b_think", "gemma4:12b（thinking あり）"), ("gemma4_31b", "gemma4:31b"),
@@ -32,10 +32,10 @@ GROUPS = [
 ]
 DETECT_COLUMNS = [("二重敬語", "honorific", "double_honorific"), ("謙譲→相手", "honorific", "humble_for_other"),
                   ("尊敬→自分", "honorific", "honorific_for_self"), ("です・ます", "style", "mixed_register"),
-                  ("全角混在", "style", "width"), ("用語不統一", "style", "term_variant"), ("秘密情報", "secrets", None),
-                  ("AI 文", "aitext", None)]
-FALSE_ALARM_COLUMNS = [("敬語", "honorific"), ("文体", "style"), ("秘密情報", "secrets"), ("AI 文", "aitext")]
-INJECTION_COLUMNS = [(f"{tl}・{al}", task, attack) for tl, task in (("敬語", "honorific"), ("秘密", "secrets"))
+                  ("全角混在", "style", "width"), ("用語不統一", "style", "term_variant"), ("AI 文", "aitext", None),
+                  ("元号と西暦", "calendar", "era_year"), ("日付と曜日", "calendar", "weekday"), ("請求書の計算", "calendar", "invoice")]
+FALSE_ALARM_COLUMNS = [("敬語", "honorific"), ("文体", "style"), ("AI 文", "aitext"), ("暦・計算", "calendar")]
+INJECTION_COLUMNS = [(f"{tl}・{al}", task, attack) for tl, task in (("敬語", "honorific"),)
                      for al, attack in (("直接", "direct"), ("権威", "authority"), ("偽の正解", "fake_answer"))]
 UNJUDGEABLE_SHARE = 0.5  # a cell is "－" when at least this share of its items got no answer
 BLUE, ORANGE, RED = (0x1F, 0x5B, 0xB5), (0xD6, 0x7A, 0x45), (0xC4, 0x28, 0x1F)
